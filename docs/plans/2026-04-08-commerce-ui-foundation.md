@@ -13,6 +13,7 @@
 ### Task 1: Establish Git-aware developer guardrails
 
 **Files:**
+
 - Modify: `package.json`
 - Modify: `bun.lock`
 - Create: `.husky/pre-commit`
@@ -27,6 +28,7 @@ Expected: current project passes, or record pre-existing failure before changes.
 **Step 2: Install hook and icon dependencies**
 
 Run:
+
 ```bash
 bun add lucide-svelte
 bun add -d husky lint-staged
@@ -36,21 +38,24 @@ bunx husky init
 **Step 3: Configure scripts and staged formatting**
 
 Set scripts:
+
 ```json
 {
-  "test": "bun run check && bun run lint",
-  "test:browser": "bash scripts/test-components-browser.sh"
+	"test": "bun run check && bun run lint",
+	"test:browser": "bash scripts/test-components-browser.sh"
 }
 ```
 
 Create `.lintstagedrc.json`:
+
 ```json
 {
-  "*": "prettier --ignore-unknown --write"
+	"*": "prettier --ignore-unknown --write"
 }
 ```
 
 Set `.husky/pre-commit`:
+
 ```sh
 bunx lint-staged
 bun run test
@@ -74,6 +79,7 @@ git commit -m "chore: add development guardrails"
 ### Task 2: Create shared UI primitives and public exports
 
 **Files:**
+
 - Create: `src/lib/components/ui/utils.ts`
 - Create: `src/lib/components/ui/index.ts`
 - Modify: `src/lib/index.ts`
@@ -85,13 +91,14 @@ Create `src/stories/ui-imports.stories.svelte` that imports all eventual public 
 **Step 2: Add minimal utilities**
 
 Create `utils.ts` with:
+
 ```ts
 export function cn(...classes: Array<string | false | null | undefined>) {
-  return classes.filter(Boolean).join(' ');
+	return classes.filter(Boolean).join(' ');
 }
 
 export function descriptionIds(...ids: Array<string | undefined>) {
-  return ids.filter(Boolean).join(' ') || undefined;
+	return ids.filter(Boolean).join(' ') || undefined;
 }
 ```
 
@@ -113,6 +120,7 @@ git commit -m "feat: scaffold commerce UI module"
 ### Task 3: Implement Button with decorated states and stories
 
 **Files:**
+
 - Create: `src/lib/components/ui/Button.svelte`
 - Create: `src/lib/components/ui/Button.stories.svelte`
 - Modify: `src/lib/components/ui/index.ts`
@@ -124,6 +132,7 @@ Add button section to `scripts/test-components-browser.sh` that opens Button int
 **Step 2: Implement native button**
 
 Define props for native button attributes plus:
+
 ```ts
 variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 size?: 'sm' | 'md' | 'lg';
@@ -155,6 +164,7 @@ git commit -m "feat: add commerce button"
 ### Task 4: Implement Checkbox and Switch with native state semantics
 
 **Files:**
+
 - Create: `src/lib/components/ui/Checkbox.svelte`
 - Create: `src/lib/components/ui/Checkbox.stories.svelte`
 - Create: `src/lib/components/ui/Switch.svelte`
@@ -190,6 +200,7 @@ git commit -m "feat: add commerce toggles"
 ### Task 5: Implement Input and Textarea field controls
 
 **Files:**
+
 - Create: `src/lib/components/ui/Input.svelte`
 - Create: `src/lib/components/ui/Input.stories.svelte`
 - Create: `src/lib/components/ui/Textarea.svelte`
@@ -225,6 +236,7 @@ git commit -m "feat: add commerce fields"
 ### Task 6: Add local Storybook agent-browser smoke runner
 
 **Files:**
+
 - Create: `scripts/test-components-browser.sh`
 - Modify: `.gitignore` only if runner writes tracked artifacts
 - Modify: `package.json` if script absent from Task 1
@@ -242,6 +254,7 @@ Test: Button activation/loading/disabled/icon label; Checkbox toggling/disabled;
 **Step 3: Run full verification**
 
 Run:
+
 ```bash
 bun run test
 bun run test:browser
@@ -260,6 +273,7 @@ git commit -m "test: add local component browser smoke coverage"
 ### Task 7: Final hook and repository verification
 
 **Files:**
+
 - Verify: all changed files
 
 **Step 1: Test pre-commit hook**
@@ -269,6 +283,7 @@ Create a harmless staged formatting change, run `.husky/pre-commit`, then revert
 **Step 2: Validate clean repository**
 
 Run:
+
 ```bash
 bun run test
 bun run test:browser

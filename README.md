@@ -14,8 +14,7 @@ npx sv create my-app
 To recreate this project with the same configuration:
 
 ```sh
-# recreate this project
-bun x sv@0.16.3 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:typography,forms" sveltekit-adapter="adapter:node" better-auth="demo:password" drizzle="database:mysql+mysql:mysql2+docker:yes" paraglide="languageTags:en, id+demo:no" storybook mcp="ide:other+setup:local" experimental="versions:kit+features:async,remoteFunctions,explicitEnvironmentVariables,handleRenderingErrors" --install bun aijualan
+bun x sv@0.16.3 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:typography,forms" sveltekit-adapter="adapter:node" better-auth="demo:password" drizzle="database:mysql+mysql:mysql2+docker:yes" paraglide="languageTags:en, id+demo:no" storybook mcp="ide:other+setup:local" experimental="versions:kit+features:async,remoteFunctions,explicitEnvironmentVariables" --install bun aijualan
 ```
 
 ## Developing
