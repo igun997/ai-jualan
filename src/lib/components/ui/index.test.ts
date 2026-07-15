@@ -1,11 +1,19 @@
-import { cn, descriptionIds } from '$lib/components/ui';
+/// <reference types="bun" />
 
-function assertEqual(actual: unknown, expected: unknown) {
-	if (actual !== expected) {
-		throw new Error(`Expected ${JSON.stringify(expected)}, received ${JSON.stringify(actual)}`);
-	}
-}
+import { describe, expect, test } from 'bun:test';
 
-assertEqual(cn('rounded', false, null, 'bg-black', undefined), 'rounded bg-black');
-assertEqual(descriptionIds('email-hint', undefined, 'email-error'), 'email-hint email-error');
-assertEqual(descriptionIds(undefined), undefined);
+import { cn, descriptionIds } from './index';
+
+describe('ui utilities', () => {
+	test('joins truthy class names', () => {
+		expect(cn('rounded', false, null, 'bg-black', undefined)).toBe('rounded bg-black');
+	});
+
+	test('joins defined description IDs', () => {
+		expect(descriptionIds('email-hint', undefined, 'email-error')).toBe('email-hint email-error');
+	});
+
+	test('returns undefined when no description IDs exist', () => {
+		expect(descriptionIds(undefined)).toBeUndefined();
+	});
+});
