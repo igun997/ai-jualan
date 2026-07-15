@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
 @source '../stories';
+@source '../lib';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/merriweather';
 

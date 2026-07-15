@@ -1,0 +1,33 @@
+<script lang="ts">
+	import { useStore } from '@tanstack/svelte-store';
+	import * as Card from '$lib/components/ui/card';
+	import { formatMoney } from '../domain';
+	import { checkoutStore } from '$lib/stores/checkout';
+	const checkout = useStore(checkoutStore);
+</script>
+
+<Card.Root size="sm"
+	><Card.Header><Card.Title>Order summary</Card.Title></Card.Header><Card.Content
+		class="grid gap-3 text-sm"
+		><div class="flex justify-between">
+			<span class="text-muted-foreground">Subtotal</span><span
+				>{formatMoney(checkout.current.subtotal)}</span
+			>
+		</div>
+		<div class="flex justify-between">
+			<span class="text-muted-foreground">Delivery</span><span
+				>{checkout.current.shipping
+					? formatMoney(checkout.current.shipping.price)
+					: 'Select delivery'}</span
+			>
+		</div>
+		{#if checkout.current.couponAmount.amount}<div class="flex justify-between">
+				<span class="text-muted-foreground">Discount</span><span
+					>-{formatMoney(checkout.current.couponAmount)}</span
+				>
+			</div>{/if}
+		<div class="flex justify-between border-t pt-3 text-base font-semibold">
+			<span>Total</span><span>{formatMoney(checkout.current.total)}</span>
+		</div></Card.Content
+	></Card.Root
+>
