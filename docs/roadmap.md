@@ -6,11 +6,25 @@ Frontend validates customer and seller workflows before backend contracts. Each 
 
 ## 1. Customer storefront
 
-1. Homepage composition: hero, campaign banners, categories, featured and recently viewed products.
-2. Product discovery: catalog grid, search results page, filters, sort, pagination, loading, empty, and error states.
-3. Product detail: media gallery, variant selection, stock state, quantity, add-to-cart feedback, related products.
-4. Purchase journey: cart page, shipping address, delivery choice, payment method, review, order confirmation.
-5. Customer account: authentication UI, profile, addresses, order history/detail, wishlist.
+### Complete component foundation
+
+- [x] Shared commerce domain: money, product, variant, review, cart, shipping, payment types.
+- [x] Product Card: sale price, stock, sales, rating, variants, hover image, responsive fill layout.
+- [x] Product discovery: typed category, price, variant, and rating filtering with configurable grids.
+- [x] Category Carousel: scroll snap, accessible controls, shared Product Card composition.
+- [x] Storefront search: local/async autocomplete with brand and product results.
+- [x] Cart: TanStack Store-backed cart panel, desktop dropdown, mobile full-screen sheet.
+- [x] Reviews: review list, avatars, stars, comment form, helpful empty state.
+- [x] Checkout UI: summary, coupon, shipping, payment selection, success state, TanStack checkout store.
+- [x] Editorial marketing: header slider and reduced-motion-safe typography reveal.
+
+### Next customer storefront work
+
+- [ ] Homepage composition: campaign banners, featured/recently viewed sections composed from current primitives.
+- [ ] Catalog route: sort, pagination, skeleton/loading, network error states.
+- [ ] Product detail route: media gallery, quantity, add-to-cart feedback, related products.
+- [ ] Checkout route: address capture, step navigation, review confirmation.
+- [ ] Customer account: authentication UI, profile, addresses, order history/detail, wishlist.
 
 ## 2. Seller dashboard
 
