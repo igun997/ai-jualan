@@ -43,7 +43,9 @@
 		<HeaderSlider slides={homepage.heroSlides} onSelect={onHeroSelect} />
 	</StorefrontPageShell>
 	{#if homepage.promo}
-		<PromoStrip label={homepage.promo.label} href={homepage.promo.href} />
+		<StorefrontPageShell layout="contained" class="pt-3">
+			<PromoStrip label={homepage.promo.label} href={homepage.promo.href} />
+		</StorefrontPageShell>
 	{/if}
 	<StorefrontPageShell
 		as="section"
