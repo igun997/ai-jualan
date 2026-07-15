@@ -23,18 +23,20 @@
 		title: 'Storefront/Homepage/Category entry grid',
 		component: CategoryEntryGrid,
 		tags: ['autodocs'],
-		args: { title: 'Shop by intention', categories },
+		args: { title: 'Start with what you need', categories },
 		argTypes: { onSelect: { action: 'select category' } },
 		parameters: { viewport: { defaultViewport: 'desktop' } }
 	});
 </script>
 
 <Story name="Populated"
-	><div class="p-6"><CategoryEntryGrid title="Shop by intention" {categories} /></div></Story
+	><div class="p-6"><CategoryEntryGrid title="Start with what you need" {categories} /></div></Story
 >
 <Story name="Empty"
-	><div class="p-6"><CategoryEntryGrid title="Shop by intention" categories={[]} /></div></Story
+	><div class="p-6">
+		<CategoryEntryGrid title="Start with what you need" categories={[]} />
+	</div></Story
 >
 <Story name="Mobile" parameters={{ viewport: { defaultViewport: 'mobile' } }}
-	><div class="p-4"><CategoryEntryGrid title="Shop by intention" {categories} /></div></Story
+	><div class="p-4"><CategoryEntryGrid title="Start with what you need" {categories} /></div></Story
 >

@@ -13,7 +13,7 @@
 
 <article
 	class={cn(
-		'grid items-center gap-8 lg:grid-cols-2 lg:gap-14',
+		'grid items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10',
 		story.reversed && 'lg:[&>*:first-child]:order-2'
 	)}
 >

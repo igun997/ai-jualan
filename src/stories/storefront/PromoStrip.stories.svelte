@@ -6,7 +6,7 @@
 		title: 'Storefront/Homepage/Promo strip',
 		component: PromoStrip,
 		tags: ['autodocs'],
-		args: { label: 'Complimentary delivery on orders over Rp1.000.000' },
+		args: { label: 'Complimentary delivery for orders over Rp1.000.000' },
 		argTypes: { onSelect: { action: 'select promo' } }
 	});
 </script>

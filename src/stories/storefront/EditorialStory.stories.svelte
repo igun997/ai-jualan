@@ -5,14 +5,13 @@
 	const story = {
 		id: 'craft',
 		overline: 'Considered materials',
-		title: 'Details worth noticing.',
-		description:
-			'See construction, material, and care information before a product earns its place.',
+		title: 'The details make the difference.',
+		description: 'Materials, construction, and care, explained before you decide.',
 		image:
 			'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85',
 		imageAlt: 'Sunlit room with considered everyday objects',
 		href: '#',
-		cta: 'See everyday objects'
+		cta: 'Explore everyday essentials'
 	};
 	const { Story } = defineMeta({
 		title: 'Storefront/Homepage/Editorial story',
