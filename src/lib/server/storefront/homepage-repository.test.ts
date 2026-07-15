@@ -14,4 +14,5 @@ test('returns homepage data required for server-rendered discovery', async () =>
 	expect(homepage.productRails.some((rail) => rail.products.length > 0)).toBe(true);
 	expect(homepage.productRails[0]?.products[0]?.images[0]).toBeTruthy();
 	expect(homepage.productRails[0]?.products[0]?.price.amount).toBeGreaterThan(0);
+	expect(homepage.newsletter?.invalidEmailMessage.length).toBeGreaterThan(0);
 });

@@ -130,6 +130,7 @@ const homepage: HomepageData = {
 		title: 'A quieter kind of product note.',
 		description: 'New collections, thoughtful arrivals, and useful guides, sent occasionally.',
 		placeholder: 'Email address',
+		invalidEmailMessage: 'Enter a valid email address.',
 		submitLabel: 'Join the list',
 		successMessage: 'You are on the list. Watch your inbox for the next considered edit.'
 	}

@@ -54,6 +54,7 @@ export interface NewsletterData {
 	title: string;
 	description: string;
 	placeholder: string;
+	invalidEmailMessage: string;
 	submitLabel: string;
 	successMessage: string;
 }
