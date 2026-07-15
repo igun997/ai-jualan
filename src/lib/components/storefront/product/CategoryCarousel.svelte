@@ -41,8 +41,10 @@
 			bind:this={viewport}
 			class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0"
 		>
-			{#each products as product (product.id)}<div class="w-64 shrink-0 snap-start">
-					<ProductCard {product} {productHref} {onAddToCart} {onSelect} />
+			{#each products as product, index (`${product.id}-${index}`)}<div
+					class="w-64 shrink-0 snap-start"
+				>
+					<ProductCard fill {product} {productHref} {onAddToCart} {onSelect} />
 				</div>{/each}
 		</div>{:else}<p
 			class="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground"

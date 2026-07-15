@@ -3,6 +3,7 @@
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import { Badge } from '$lib/components/ui/badge';
 	import { Button } from '$lib/components/ui/button';
+	import { cn } from '$lib/utils';
 	import * as Card from '$lib/components/ui/card';
 	import { formatMoney, getDiscountPercent, type Product } from '../domain';
 
@@ -11,9 +12,10 @@
 		productHref?: (product: Product) => string;
 		onAddToCart?: (product: Product) => void;
 		onSelect?: (product: Product) => void;
+		fill?: boolean;
 	}
 
-	let { product, productHref = () => '#', onAddToCart, onSelect }: Props = $props();
+	let { product, productHref = () => '#', onAddToCart, onSelect, fill = false }: Props = $props();
 	let discount = $derived(
 		product.compareAtPrice ? getDiscountPercent(product.compareAtPrice, product.price) : 0
 	);
@@ -21,7 +23,10 @@
 	let secondaryImage = $derived(product.images[1]);
 </script>
 
-<Card.Root class="group w-full max-w-sm [--card-spacing:--spacing(0)]" data-product-id={product.id}>
+<Card.Root
+	class={cn('group w-full max-w-sm [--card-spacing:--spacing(0)]', fill && 'h-full')}
+	data-product-id={product.id}
+>
 	<a
 		href={productHref(product)}
 		onclick={() => onSelect?.(product)}
@@ -44,7 +49,9 @@
 		{#if discount}<Badge class="absolute left-3 top-3" variant="secondary">-{discount}%</Badge>{/if}
 		{#if product.stock === 0}<Badge class="absolute right-3 top-3">Sold out</Badge>{/if}
 	</a>
-	<Card.Content class="flex flex-col gap-2 px-4 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5">
+	<Card.Content
+		class={cn('flex flex-col gap-2 px-4 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5', fill && 'h-full')}
+	>
 		<div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
 			<span class="truncate uppercase tracking-[0.12em]">{product.categoryLabel}</span>
 			<span class="shrink-0" class:invisible={product.salesCount === 0}
@@ -81,7 +88,7 @@
 				>{/if}
 		</div>
 		<Button
-			class="mt-1 w-full"
+			class={cn('w-full', fill ? 'mt-auto' : 'mt-1')}
 			size="sm"
 			disabled={product.stock === 0}
 			onclick={() => onAddToCart?.(product)}
