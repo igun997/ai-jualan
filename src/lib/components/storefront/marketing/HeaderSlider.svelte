@@ -47,7 +47,7 @@
 				>{slide.cta}</a
 			>
 		</div>
-		<div class="absolute bottom-6 right-6 flex gap-2">
+		<div class="absolute right-6 top-6 flex gap-2 sm:top-auto sm:bottom-6">
 			<Button
 				aria-label="Previous slide"
 				size="icon-sm"

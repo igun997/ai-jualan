@@ -44,7 +44,7 @@
 			{#each products as product, index (`${product.id}-${index}`)}<div
 					class="w-64 shrink-0 snap-start"
 				>
-					<ProductCard fill {product} {productHref} {onAddToCart} {onSelect} />
+					<ProductCard {product} {productHref} {onAddToCart} {onSelect} />
 				</div>{/each}
 		</div>{:else}<p
 			class="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground"
