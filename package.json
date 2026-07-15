@@ -7,7 +7,7 @@
 		"dev": "bun run paraglide:compile && vite dev",
 		"build": "bun run paraglide:compile && vite build",
 		"preview": "vite preview",
-		"prepare": "bun run paraglide:compile && svelte-kit sync || echo ''",
+		"prepare": "(bun run paraglide:compile && svelte-kit sync || echo '') && husky",
 		"paraglide:compile": "bunx paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy url",
 		"check": "bun run paraglide:compile && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "bun run paraglide:compile && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
@@ -20,7 +20,9 @@
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
-		"auth:schema": "better-auth generate --config src/lib/server/auth.schema.config.ts --output src/lib/server/db/auth.schema.ts --yes"
+		"auth:schema": "better-auth generate --config src/lib/server/auth.schema.config.ts --output src/lib/server/db/auth.schema.ts --yes",
+		"test": "bun run check && bun run lint",
+		"test:browser": "bash scripts/test-components-browser.sh"
 	},
 	"devDependencies": {
 		"@better-auth/cli": "~1.4.21",
@@ -43,6 +45,8 @@
 		"eslint-plugin-storybook": "^10.5.0",
 		"eslint-plugin-svelte": "^3.19.0",
 		"globals": "^17.6.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.0.8",
 		"mysql2": "^3.22.4",
 		"prettier": "^3.8.3",
 		"prettier-plugin-svelte": "^4.1.0",
@@ -54,5 +58,8 @@
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.60.1",
 		"vite": "^8.0.16"
+	},
+	"dependencies": {
+		"lucide-svelte": "^1.0.1"
 	}
 }
