@@ -198,13 +198,14 @@
 		></Sheet.Root
 	>
 	<a
-		class="justify-self-center rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-lg"
-		href={logo.href}>{logo.label}</a
+		aria-label="Search"
+		class="justify-self-center grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg"
+		href={searchHref}><HugeiconsIcon icon={SearchIcon} aria-hidden="true" class="size-5" /></a
 	>
 	<a
-		aria-label="Search"
+		aria-label="Account"
 		class="grid place-items-center rounded-xl p-2 text-muted-foreground hover:bg-muted"
-		href={searchHref}><HugeiconsIcon icon={SearchIcon} aria-hidden="true" class="size-5" /></a
+		href={accountHref}><HugeiconsIcon icon={UserIcon} aria-hidden="true" class="size-5" /></a
 	>
 	<a
 		aria-label="Cart"

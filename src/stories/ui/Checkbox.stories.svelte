@@ -3,7 +3,7 @@
 	import { Checkbox } from '$lib/components/ui/checkbox';
 	import * as Field from '$lib/components/ui/field';
 
-	const { Story } = defineMeta({ title: 'UI/Checkbox', tags: ['autodocs'] });
+	const { Story } = defineMeta({ title: 'UI/Checkbox', component: Checkbox, tags: ['autodocs'] });
 </script>
 
 <Story name="Default"

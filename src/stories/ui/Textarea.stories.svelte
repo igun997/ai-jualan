@@ -3,7 +3,7 @@
 	import * as Field from '$lib/components/ui/field';
 	import { Textarea } from '$lib/components/ui/textarea';
 
-	const { Story } = defineMeta({ title: 'UI/Textarea', tags: ['autodocs'] });
+	const { Story } = defineMeta({ title: 'UI/Textarea', component: Textarea, tags: ['autodocs'] });
 </script>
 
 <Story name="Default"

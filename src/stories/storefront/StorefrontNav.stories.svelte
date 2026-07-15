@@ -48,7 +48,11 @@
 			href: '#'
 		}
 	];
-	const { Story } = defineMeta({ title: 'Storefront/Navigation', tags: ['autodocs'] });
+	const { Story } = defineMeta({
+		title: 'Storefront/Navigation',
+		tags: ['autodocs'],
+		parameters: { viewport: { defaultViewport: 'desktop' } }
+	});
 </script>
 
 <Story name="Desktop"

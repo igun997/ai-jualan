@@ -1,8 +1,9 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import * as Field from '$lib/components/ui/field';
+	import { Input } from '$lib/components/ui/input';
 	import * as InputGroup from '$lib/components/ui/input-group';
-	const { Story } = defineMeta({ title: 'UI/Input', tags: ['autodocs'] });
+	const { Story } = defineMeta({ title: 'UI/Input', component: Input, tags: ['autodocs'] });
 </script>
 
 <Story name="Default"

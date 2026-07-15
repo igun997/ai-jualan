@@ -3,7 +3,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import { Spinner } from '$lib/components/ui/spinner';
 
-	const { Story } = defineMeta({ title: 'UI/Button', tags: ['autodocs'] });
+	const { Story } = defineMeta({ title: 'UI/Button', component: Button, tags: ['autodocs'] });
 </script>
 
 <Story name="Primary"><Button>Add to cart</Button></Story>

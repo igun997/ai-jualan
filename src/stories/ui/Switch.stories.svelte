@@ -3,7 +3,7 @@
 	import { Switch } from '$lib/components/ui/switch';
 	import * as Field from '$lib/components/ui/field';
 
-	const { Story } = defineMeta({ title: 'UI/Switch', tags: ['autodocs'] });
+	const { Story } = defineMeta({ title: 'UI/Switch', component: Switch, tags: ['autodocs'] });
 </script>
 
 <Story name="Default"
