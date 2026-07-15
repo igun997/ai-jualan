@@ -1,41 +1,71 @@
-# sv
+# AI Jualan
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Composable e-commerce frontend built with SvelteKit. Current focus: responsive customer storefront, then seller dashboard. Backend follows after frontend workflows are validated.
 
-## Creating a project
+## Stack
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Svelte 5 + SvelteKit
+- Tailwind CSS 4 + shadcn-svelte
+- Storybook 10
+- TanStack Store for shared client state
+- Better Auth, Drizzle, MySQL, Paraglide
+- Bun, ESLint, Prettier, Husky
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-bun x sv@0.16.3 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:typography,forms" sveltekit-adapter="adapter:node" better-auth="demo:password" drizzle="database:mysql+mysql:mysql2+docker:yes" paraglide="languageTags:en, id+demo:no" storybook mcp="ide:other+setup:local" experimental="versions:kit+features:async,remoteFunctions,explicitEnvironmentVariables" --install bun aijualan
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Start
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun install
+bun run dev
 ```
 
-## Building
-
-To create a production version of your app:
+Storybook:
 
 ```sh
-npm run build
+bun run storybook
 ```
 
-You can preview the production build with `npm run preview`.
+## Quality gates
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+bun run test
+bun run build-storybook
+```
+
+`bun run test` runs checks, formatting validation, and linting. Pre-commit runs lint-staged plus this test suite.
+
+## UI conventions
+
+- Reusable components accept typed props and callbacks; production data stays outside components.
+- Every component ships with focused Storybook states, Controls, Actions, and responsive stories for composed UI.
+- Shared client state uses TanStack Store.
+- Storefront dropdowns and overlays close on outside click and Escape.
+
+## Roadmap
+
+### Phase 1 — Customer storefront
+
+- [x] Shared UI primitives and Storybook catalog
+- [x] Responsive navigation, mega menu, autocomplete search, cart panel
+- [ ] Homepage sections: hero, promos, categories, featured products
+- [ ] Product catalog: grid, filters, sort, pagination, loading/empty states
+- [ ] Product detail: gallery, variants, quantity, related products
+- [ ] Cart and checkout screens: shipping, payment, confirmation
+- [ ] Account screens: sign-in, profile, orders, addresses, wishlist
+
+### Phase 2 — Seller dashboard
+
+- [ ] Responsive dashboard shell and navigation
+- [ ] Overview: metrics, sales charts, activity
+- [ ] Product management: CRUD, variants, media, inventory
+- [ ] Orders: list, detail, fulfillment states
+- [ ] Customers, discounts, store settings
+
+### Phase 3 — Backend
+
+- [ ] Auth and account APIs
+- [ ] Catalog, product, and search APIs
+- [ ] Cart, checkout, payment, and order services
+- [ ] Seller permissions, inventory, fulfillment
+- [ ] Media, analytics, notifications
+
+Full implementation sequence: [`docs/roadmap.md`](docs/roadmap.md).

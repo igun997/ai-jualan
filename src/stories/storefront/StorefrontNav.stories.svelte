@@ -1,6 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import StorefrontNav from '$lib/components/storefront/StorefrontNav.svelte';
+	import { cartActions } from '$lib/stores/cart';
 	const categories = [
 		{
 			label: 'Women',
@@ -26,6 +27,10 @@
 		{ label: 'Cart', href: '#' },
 		{ label: 'Account', href: '#' }
 	];
+	const helpItems = [
+		{ label: 'Help center', href: '#' },
+		{ label: 'Contact support', href: '#' }
+	];
 	const brands = [
 		{ id: '1', name: 'Northline', href: '#' },
 		{ id: '2', name: 'Atelier', href: '#' }
@@ -48,9 +53,35 @@
 			href: '#'
 		}
 	];
+	cartActions.add({
+		id: 'canvas-weekender',
+		name: 'Canvas Weekender',
+		price: 129,
+		image:
+			'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=80&q=80'
+	});
+	const defaultArgs = {
+		logo: { label: 'aijualan', href: '#' },
+		categories,
+		mobileItems,
+		helpItems,
+		brands,
+		products,
+		cartCount: 2,
+		searchHref: '#',
+		accountHref: '#'
+	};
 	const { Story } = defineMeta({
 		title: 'Storefront/Navigation',
+		component: StorefrontNav,
 		tags: ['autodocs'],
+		args: defaultArgs,
+		argTypes: {
+			cartCount: { control: { type: 'number', min: 0 } },
+			searchHref: { control: 'text' },
+			accountHref: { control: 'text' },
+			onSearch: { action: 'search' }
+		},
 		parameters: { viewport: { defaultViewport: 'desktop' } }
 	});
 </script>
@@ -60,6 +91,7 @@
 		logo={{ label: 'aijualan', href: '#' }}
 		{categories}
 		{mobileItems}
+		{helpItems}
 		cartCount={2}
 	/></Story
 >
@@ -68,6 +100,7 @@
 		logo={{ label: 'aijualan', href: '#' }}
 		{categories}
 		{mobileItems}
+		{helpItems}
 		{brands}
 		{products}
 		cartCount={2}
@@ -75,6 +108,11 @@
 >
 <Story name="Mobile dock"
 	><div class="min-h-80">
-		<StorefrontNav logo={{ label: 'aijualan', href: '#' }} {mobileItems} cartCount={2} />
+		<StorefrontNav
+			logo={{ label: 'aijualan', href: '#' }}
+			{mobileItems}
+			{helpItems}
+			cartCount={2}
+		/>
 	</div></Story
 >
