@@ -14,7 +14,7 @@ export default defineConfig({
 				experimental: { async: true }
 			},
 			adapter: adapter(),
-			experimental: { remoteFunctions: true, handleRenderingErrors: true },
+			experimental: { remoteFunctions: true },
 			typescript: {
 				config: (config) => {
 					config.include.push('../drizzle.config.ts');
