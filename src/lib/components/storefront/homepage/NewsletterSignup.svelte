@@ -12,7 +12,7 @@
 	let { newsletter, disabled = false, onSubscribe }: Props = $props();
 	let email = $state('');
 	let status = $state<'idle' | 'error' | 'success'>('idle');
-	let input = $state<HTMLInputElement>();
+	let input = $state<HTMLInputElement | null>(null);
 
 	function submit(event: SubmitEvent) {
 		event.preventDefault();

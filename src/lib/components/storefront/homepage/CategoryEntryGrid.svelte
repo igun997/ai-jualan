@@ -14,7 +14,7 @@
 	<h2 class="font-heading text-2xl sm:text-3xl">{title}</h2>
 	{#if categories.length}
 		<nav class="grid gap-4 sm:grid-cols-2" aria-label={title}>
-			{#each categories as category (category.href)}
+			{#each categories as category (`${category.href}-${category.label}`)}
 				<a
 					href={category.href}
 					onclick={() => onSelect?.(category)}
