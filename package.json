@@ -22,7 +22,8 @@
 		"db:studio": "drizzle-kit studio",
 		"auth:schema": "better-auth generate --config src/lib/server/auth.schema.config.ts --output src/lib/server/db/auth.schema.ts --yes",
 		"test": "bun test && bun run check && bun run lint",
-		"test:browser": "bash scripts/test-components-browser.sh"
+		"test:browser": "bash scripts/test-components-browser.sh",
+		"test:storefront-browser": "bash scripts/test-storefront-browser.sh"
 	},
 	"devDependencies": {
 		"@better-auth/cli": "~1.4.21",

@@ -4,6 +4,7 @@
 
 - Use official `shadcn-svelte` components before custom markup. Registry config: `components.json`.
 - Put reusable composed features in `src/lib/components/<feature>/`; keep primitive sources under `src/lib/components/ui/<primitive>/`.
+- When a new component directory uses Tailwind utilities, add its explicit `@source` path to `src/routes/layout.css`; reload and verify its local Storybook story so utility classes generate in dev.
 - Components accept typed data/callback props. Do not hardcode storefront labels, categories, results, or routes inside reusable components.
 - Build responsive behavior into component APIs. Storefront navigation supports desktop mega menu and mobile rounded bottom navigation.
 - Use semantic theme tokens (`bg-background`, `text-muted-foreground`, `border-border`), not raw color utilities.
