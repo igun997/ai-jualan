@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import { Mail, Search } from 'lucide-svelte';
 	import Input from './Input.svelte';
-	const { Story } = defineMeta({ title: 'UI/Input', component: Input, tags: ['autodocs'] });
+	const { Story } = defineMeta({ title: 'UI/Input', tags: ['autodocs'] });
 </script>
 
 {#snippet mail()}<Mail class="size-4" />{/snippet}

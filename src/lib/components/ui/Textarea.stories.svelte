@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import Textarea from './Textarea.svelte';
-	const { Story } = defineMeta({ title: 'UI/Textarea', component: Textarea, tags: ['autodocs'] });
+	const { Story } = defineMeta({ title: 'UI/Textarea', tags: ['autodocs'] });
 </script>
 
 <Story name="States">

@@ -1,7 +1,7 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import Switch from './Switch.svelte';
-	const { Story } = defineMeta({ title: 'UI/Switch', component: Switch, tags: ['autodocs'] });
+	const { Story } = defineMeta({ title: 'UI/Switch', tags: ['autodocs'] });
 </script>
 
 <Story name="States">
