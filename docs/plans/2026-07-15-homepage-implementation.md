@@ -141,12 +141,14 @@ git commit -m "feat: add homepage rail and newsletter"
 
 **Files:**
 
+- Create: `src/lib/components/storefront/layout/StorefrontPageShell.svelte`
 - Create: `src/lib/components/storefront/homepage/HomepageComposition.svelte`
+- Create: `src/stories/storefront/StorefrontPageShell.stories.svelte`
 - Create: `src/stories/storefront/HomepageComposition.stories.svelte`
 
 **Step 1: Add failing composition story**
 
-Create populated desktop and mobile stories from fixture repository data. Add a sparse state with omitted optional sections and empty product rail; page should not render blank wrappers.
+Create page shell stories for `full`, `contained`, and `split` modes. Create populated desktop and mobile composition stories from shared fixture data. Add a sparse state with omitted optional sections and empty product rail; page should not render blank wrappers.
 
 **Step 2: Run Storybook to verify failure**
 
@@ -155,6 +157,10 @@ Run: `bun run storybook`
 Expected: unresolved composition import.
 
 **Step 3: Implement ordered semantic composition**
+
+Implement `StorefrontPageShell` as a semantic wrapper with `full`, `contained`, and `split` visual modes. It owns only width, gutters, and grid rhythm. It never emits SEO metadata, structured data, or product copy.
+
+After the promo strip, use a deliberate 32px mobile / 40px desktop top rhythm before the category section. Do not couple that top gap to broad vertical page padding.
 
 Compose existing `HeaderSlider` and new sections in this exact order:
 
@@ -178,7 +184,7 @@ Expected: PASS.
 **Step 5: Commit**
 
 ```bash
-git add src/lib/components/storefront/homepage/HomepageComposition.svelte src/stories/storefront/HomepageComposition.stories.svelte
+git add src/lib/components/storefront/layout/StorefrontPageShell.svelte src/lib/components/storefront/homepage/HomepageComposition.svelte src/stories/storefront/StorefrontPageShell.stories.svelte src/stories/storefront/HomepageComposition.stories.svelte
 git commit -m "feat: compose storefront homepage"
 ```
 

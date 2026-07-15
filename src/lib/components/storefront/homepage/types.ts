@@ -73,6 +73,7 @@ export interface HomepageData {
 	navigation: HomepageNavigation;
 	heroSlides: HomepageHeroSlide[];
 	promo?: NavLink;
+	categoryTitle: string;
 	categories: HomepageCategory[];
 	productRails: ProductRailData[];
 	editorialStories?: EditorialStoryData[];

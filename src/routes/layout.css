@@ -4,6 +4,7 @@
 @source '../stories';
 @source '../lib';
 @source '../lib/components/storefront/homepage';
+@source '../lib/components/storefront/layout';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/merriweather';
 
