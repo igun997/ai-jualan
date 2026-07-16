@@ -25,6 +25,14 @@
 		onSortChange,
 		onFiltersOpen
 	}: Props = $props();
+	let sortLabel = $derived(
+		{
+			featured: m.catalog_sort_featured(),
+			'price-asc': m.catalog_sort_price_asc(),
+			'price-desc': m.catalog_sort_price_desc(),
+			'rating-desc': m.catalog_sort_rating()
+		}[sort]
+	);
 </script>
 
 <section class="flex flex-wrap items-end justify-between gap-4" aria-label={title}>
@@ -40,7 +48,7 @@
 				value={sort}
 				onValueChange={(value) => onSortChange?.(value as CatalogSort)}
 			>
-				<Select.Trigger class="min-w-44" />
+				<Select.Trigger class="min-w-44">{sortLabel}</Select.Trigger>
 				<Select.Content>
 					<Select.Group>
 						<Select.Item value="featured">{m.catalog_sort_featured()}</Select.Item>
