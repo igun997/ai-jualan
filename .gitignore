@@ -26,4 +26,6 @@ vite.config.ts.timestamp-*
 storybook-static
 
 # Local credentials
+# Keep legacy pattern ignored so existing local credentials never become trackable.
 aijualan_credentials_*.txt
+svelte-shopframe_credentials_*.txt

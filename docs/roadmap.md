@@ -1,4 +1,4 @@
-# AI Jualan Roadmap
+# Svelte Shopframe Roadmap
 
 ## Delivery order
 
@@ -18,12 +18,12 @@ Frontend validates customer and seller workflows before backend contracts. Each 
 - [x] Checkout UI: summary, coupon, shipping, payment selection, success state, TanStack checkout store.
 - [x] Editorial marketing: header slider and reduced-motion-safe typography reveal.
 
-### Next customer storefront work
+### Route delivery
 
-- [ ] Homepage composition: campaign banners, featured/recently viewed sections composed from current primitives.
-- [ ] Catalog route: sort, pagination, skeleton/loading, network error states.
-- [ ] Product detail route: media gallery, quantity, add-to-cart feedback, related products.
-- [ ] Checkout route: address capture, step navigation, review confirmation.
+- [x] Homepage: SSR campaign banners, category discovery, featured/recently viewed rails, editorial content, service promises, newsletter, SEO metadata, and browser regression coverage.
+- [ ] Catalog route: SSR collection shell, URL-backed sort/filter/pagination, skeleton/loading, empty, and error states.
+- [ ] Product detail route: media gallery, variant and quantity selection, add-to-cart feedback, related products.
+- [ ] Checkout route: cart-to-checkout handoff, address capture, step navigation, review confirmation, and success state.
 - [ ] Customer account: authentication UI, profile, addresses, order history/detail, wishlist.
 
 ## 2. Seller dashboard

@@ -4,6 +4,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import * as Card from '$lib/components/ui/card';
 	import { Textarea } from '$lib/components/ui/textarea';
+	import { m } from '$lib/paraglide/messages';
 
 	export interface CommentDraft {
 		rating: number;
@@ -13,12 +14,10 @@
 		onSubmit?: (draft: CommentDraft) => void;
 		submitLabel?: string;
 	}
-	let { onSubmit, submitLabel = 'Post review' }: Props = $props();
+	let { onSubmit, submitLabel = m.review_post() }: Props = $props();
 	let rating = $state(0);
 	let comment = $state('');
-	let error = $derived(
-		rating === 0 || !comment.trim() ? 'Choose a rating and write a comment.' : ''
-	);
+	let error = $derived(rating === 0 || !comment.trim() ? m.review_validation() : '');
 	function submit() {
 		if (error) return;
 		onSubmit?.({ rating, comment: comment.trim() });
@@ -29,14 +28,14 @@
 
 <Card.Root size="sm" class="gap-4">
 	<Card.Header class="gap-1"
-		><Card.Title class="text-base">Write a review</Card.Title><Card.Description
-			>Rate product, then share a concise note.</Card.Description
+		><Card.Title class="text-base">{m.review_write_title()}</Card.Title><Card.Description
+			>{m.review_write_description()}</Card.Description
 		></Card.Header
 	>
 	<Card.Content class="grid gap-3">
-		<div class="flex gap-1" aria-label="Rating">
+		<div class="flex gap-1" aria-label={m.review_rating()}>
 			{#each [1, 2, 3, 4, 5] as value (value)}<Button
-					aria-label={`${value} stars`}
+					aria-label={m.review_rating_value({ value })}
 					variant="ghost"
 					size="icon-sm"
 					onclick={() => (rating = value)}
@@ -48,9 +47,9 @@
 				>{/each}
 		</div>
 		<Textarea
-			aria-label="Review comment"
+			aria-label={m.review_comment_label()}
 			bind:value={comment}
-			placeholder="Share your experience"
+			placeholder={m.review_comment_placeholder()}
 			rows={4}
 		/>
 		{#if error && (rating > 0 || comment)}<p class="text-sm text-destructive">{error}</p>{/if}

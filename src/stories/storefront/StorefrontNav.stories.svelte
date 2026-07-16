@@ -61,7 +61,7 @@
 			'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=80&q=80'
 	});
 	const defaultArgs = {
-		logo: { label: 'aijualan', href: '#' },
+		logo: { label: 'Svelte Shopframe', href: '#' },
 		categories,
 		mobileItems,
 		helpItems,
@@ -88,7 +88,7 @@
 
 <Story name="Desktop"
 	><StorefrontNav
-		logo={{ label: 'aijualan', href: '#' }}
+		logo={{ label: 'Svelte Shopframe', href: '#' }}
 		{categories}
 		{mobileItems}
 		{helpItems}
@@ -97,7 +97,7 @@
 >
 <Story name="Search results"
 	><StorefrontNav
-		logo={{ label: 'aijualan', href: '#' }}
+		logo={{ label: 'Svelte Shopframe', href: '#' }}
 		{categories}
 		{mobileItems}
 		{helpItems}
@@ -109,7 +109,7 @@
 <Story name="Mobile dock"
 	><div class="min-h-80">
 		<StorefrontNav
-			logo={{ label: 'aijualan', href: '#' }}
+			logo={{ label: 'Svelte Shopframe', href: '#' }}
 			{mobileItems}
 			{helpItems}
 			cartCount={2}

@@ -5,6 +5,7 @@
 		DeliveryTruck01Icon
 	} from '@hugeicons/core-free-icons';
 	import { HugeiconsIcon } from '@hugeicons/svelte';
+	import { m } from '$lib/paraglide/messages';
 	import type { ServicePromise } from './types';
 
 	const icons: Record<ServicePromise['icon'], typeof DeliveryTruck01Icon> = {
@@ -21,7 +22,7 @@
 </script>
 
 {#if promises.length}
-	<section class="border-y border-border py-8" aria-label="Store promises">
+	<section class="border-y border-border py-8" aria-label={m.homepage_promises_label()}>
 		<ul class="grid gap-6 sm:grid-cols-3">
 			{#each promises as promise (promise.id)}
 				<li class="grid gap-3">

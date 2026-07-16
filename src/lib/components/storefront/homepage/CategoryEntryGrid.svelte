@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { m } from '$lib/paraglide/messages';
+	import { getLocale } from '$lib/paraglide/runtime';
+	import { localizeInternalHref } from '$lib/i18n/links';
 	import type { HomepageCategory } from './types';
 
 	interface Props {
@@ -8,6 +11,7 @@
 	}
 
 	let { title, categories = [], onSelect }: Props = $props();
+	let locale = $derived(getLocale());
 </script>
 
 <section class="grid gap-5" aria-label={title}>
@@ -16,7 +20,7 @@
 		<nav class="grid gap-4 sm:grid-cols-2" aria-label={title}>
 			{#each categories as category (`${category.href}-${category.label}`)}
 				<a
-					href={category.href}
+					href={localizeInternalHref(category.href, locale)}
 					onclick={() => onSelect?.(category)}
 					class="group relative isolate aspect-[4/3] overflow-hidden rounded-2xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 				>
@@ -36,7 +40,7 @@
 		<p
 			class="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground"
 		>
-			No categories are available yet.
+			{m.homepage_categories_empty()}
 		</p>
 	{/if}
 </section>

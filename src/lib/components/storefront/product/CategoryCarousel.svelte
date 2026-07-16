@@ -2,6 +2,7 @@
 	import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons';
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import { Button } from '$lib/components/ui/button';
+	import { m } from '$lib/paraglide/messages';
 	import type { Product } from '../domain';
 	import ProductCard from './ProductCard.svelte';
 
@@ -22,17 +23,23 @@
 <section class="grid gap-5" aria-label={title}>
 	<div class="flex items-end justify-between gap-4">
 		<div>
-			<p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Curated collection</p>
+			<p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">
+				{m.curated_collection()}
+			</p>
 			<h2 class="font-heading text-2xl">{title}</h2>
 		</div>
 		<div class="flex gap-2">
 			<Button
-				aria-label="Previous products"
+				aria-label={m.previous_products()}
 				size="icon-sm"
 				variant="outline"
 				onclick={() => scroll(-1)}
 				><HugeiconsIcon icon={ArrowLeft01Icon} aria-hidden="true" /></Button
-			><Button aria-label="Next products" size="icon-sm" variant="outline" onclick={() => scroll(1)}
+			><Button
+				aria-label={m.next_products()}
+				size="icon-sm"
+				variant="outline"
+				onclick={() => scroll(1)}
 				><HugeiconsIcon icon={ArrowRight01Icon} aria-hidden="true" /></Button
 			>
 		</div>
@@ -49,6 +56,6 @@
 		</div>{:else}<p
 			class="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground"
 		>
-			No products in this collection yet.
+			{m.product_collection_empty()}
 		</p>{/if}
 </section>

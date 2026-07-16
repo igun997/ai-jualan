@@ -1,5 +1,5 @@
 ---
-name: AI Jualan
+name: Svelte Shopframe
 description: Calm, evidence-led e-commerce storefront for considered purchase decisions.
 colors:
   background: 'oklch(1 0 0)'
@@ -86,13 +86,13 @@ components:
     padding: '24px'
 ---
 
-# Design System: AI Jualan
+# Design System: Svelte Shopframe
 
 ## Overview
 
 **Creative North Star: "The Considered Counter"**
 
-AI Jualan is premium retail without showroom theatre. It feels like standing at a well-kept counter with a knowledgeable seller: product photography carries desire; price, stock, delivery, variants, and reviews are arranged as calm evidence. The interface earns trust by making each next decision obvious, not by manufacturing urgency.
+Svelte Shopframe is premium retail without showroom theatre. It feels like standing at a well-kept counter with a knowledgeable seller: product photography carries desire; price, stock, delivery, variants, and reviews are arranged as calm evidence. The interface earns trust by making each next decision obvious, not by manufacturing urgency.
 
 Use warm stone-tinted neutrals, familiar commerce affordances, and editorial moments reserved for campaign storytelling. Desktop navigation stays spacious; mobile navigation makes search and cart immediate. Details arrive progressively so browsing remains light and purchase commitment becomes informed.
 
@@ -156,7 +156,7 @@ Warm near-neutral surfaces keep attention on merchandise; near-black typography 
 
 ## Elevation
 
-AI Jualan is flat by default. Surface separation comes from Gallery Paper, Fine Rule borders, and deliberate whitespace. Elevation appears only when a layer temporarily sits above shopping context, such as autocomplete, a cart panel, mobile navigation, or a sheet.
+Svelte Shopframe is flat by default. Surface separation comes from Gallery Paper, Fine Rule borders, and deliberate whitespace. Elevation appears only when a layer temporarily sits above shopping context, such as autocomplete, a cart panel, mobile navigation, or a sheet.
 
 ### Shadow Vocabulary
 

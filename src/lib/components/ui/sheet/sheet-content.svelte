@@ -12,6 +12,7 @@
 	import { Cancel01Icon } from '@hugeicons/core-free-icons';
 	import { cn, type WithoutChildrenOrChild } from '$lib/utils.js';
 	import type { ComponentProps } from 'svelte';
+	import { m } from '$lib/paraglide/messages';
 
 	let {
 		ref = $bindable(null),
@@ -47,7 +48,7 @@
 				{#snippet child({ props })}
 					<Button variant="ghost" class="absolute top-4 right-4" size="icon-sm" {...props}>
 						<HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
-						<span class="sr-only">Close</span>
+						<span class="sr-only">{m.sheet_close()}</span>
 					</Button>
 				{/snippet}
 			</SheetPrimitive.Close>

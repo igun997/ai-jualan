@@ -10,7 +10,7 @@ Shoppers comparing products, evaluating reviews, prices, variants, delivery, and
 
 ## Product Purpose
 
-AI Jualan helps customers discover considered products and complete purchase journeys with clarity and confidence. Success means product discovery feels calm, pricing is legible, and checkout decisions are easy to understand.
+Svelte Shopframe helps customers discover considered products and complete purchase journeys with clarity and confidence. Success means product discovery feels calm, pricing is legible, and checkout decisions are easy to understand.
 
 ## Brand Personality
 

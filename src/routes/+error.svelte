@@ -1,19 +1,21 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { m } from '$lib/paraglide/messages';
+	import { getLocale } from '$lib/paraglide/runtime';
 	import StorefrontPageShell from '$lib/components/storefront/layout/StorefrontPageShell.svelte';
+	import { localizeInternalHref } from '$lib/i18n/links';
 
+	let locale = $derived(getLocale());
 	let title = $derived(
-		page.status === 404 ? 'This page is not here.' : 'We could not open this page.'
+		page.status === 404 ? m.error_not_found_title() : m.error_unavailable_title()
 	);
 	let description = $derived(
-		page.status === 404
-			? 'The address may have changed, or the item is no longer available.'
-			: 'Return to the storefront and continue browsing considered products.'
+		page.status === 404 ? m.error_not_found_description() : m.error_unavailable_description()
 	);
 </script>
 
 <svelte:head>
-	<title>{page.status} | AI Jualan</title>
+	<title>{page.status} | Svelte Shopframe</title>
 	<meta name="robots" content={page.status === 404 ? 'noindex' : 'noindex, nofollow'} />
 </svelte:head>
 
@@ -26,7 +28,7 @@
 		<p class="text-muted-foreground">{description}</p>
 		<a
 			class="justify-self-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-			href="/">Return home</a
+			href={localizeInternalHref('/', locale)}>{m.error_return_home()}</a
 		>
 	</section>
 </StorefrontPageShell>

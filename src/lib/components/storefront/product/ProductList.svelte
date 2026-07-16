@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from '$lib/utils';
+	import { m } from '$lib/paraglide/messages';
 	import ProductCard from './ProductCard.svelte';
 	import { filterProducts, type ProductFilterState } from './filter';
 	import type { Product } from '../domain';
@@ -23,8 +24,8 @@
 	);
 </script>
 
-<section aria-label="Products" class="grid gap-6">
-	<p class="text-sm text-muted-foreground">{visibleProducts.length} products</p>
+<section aria-label={m.product_list_label()} class="grid gap-6">
+	<p class="text-sm text-muted-foreground">{m.product_count({ count: visibleProducts.length })}</p>
 	{#if visibleProducts.length}<div class={cn('grid gap-4', gridClass)}>
 			{#each visibleProducts as product (product.id)}<ProductCard
 					{product}
@@ -35,6 +36,6 @@
 		</div>{:else}<p
 			class="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground"
 		>
-			No products match these filters.
+			{m.product_no_matches()}
 		</p>{/if}
 </section>

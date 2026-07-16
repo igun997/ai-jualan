@@ -2,12 +2,13 @@
 	import { useStore } from '@tanstack/svelte-store';
 	import { cartActions, cartStore, type CartItem } from '$lib/stores/cart';
 	import { Button } from '$lib/components/ui/button';
+	import { m } from '$lib/paraglide/messages';
 	interface Props {
 		checkoutLabel?: string;
 		onCheckout?: () => void;
 		onRemove?: (item: CartItem) => void;
 	}
-	let { checkoutLabel = 'Checkout', onCheckout, onRemove }: Props = $props();
+	let { checkoutLabel = m.cart_checkout(), onCheckout, onRemove }: Props = $props();
 	const cart = useStore(cartStore);
 	let total = $derived(
 		cart.current.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
@@ -28,12 +29,12 @@
 					onclick={() => {
 						cartActions.remove(item.id);
 						onRemove?.(item);
-					}}>Remove</Button
+					}}>{m.cart_remove()}</Button
 				>
 			</div>{/each}
 		<div class="flex items-center justify-between border-t pt-4 text-sm font-semibold">
-			<span>Subtotal</span><span>${total.toFixed(2)}</span>
+			<span>{m.cart_subtotal()}</span><span>${total.toFixed(2)}</span>
 		</div>
 		<Button onclick={() => onCheckout?.()}>{checkoutLabel}</Button>
-	{:else}<p class="py-8 text-center text-sm text-muted-foreground">Your cart is empty.</p>{/if}
+	{:else}<p class="py-8 text-center text-sm text-muted-foreground">{m.cart_empty()}</p>{/if}
 </div>

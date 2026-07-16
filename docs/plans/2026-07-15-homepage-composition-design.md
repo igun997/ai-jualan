@@ -1,6 +1,6 @@
 # Homepage Composition Design
 
-**Goal:** Build AI Jualan homepage as SEO-friendly, server-rendered composition of reusable storefront UI. Initial data comes from typed fixtures behind a replaceable repository shell.
+**Goal:** Build Svelte Shopframe homepage as SEO-friendly, server-rendered composition of reusable storefront UI. Initial data comes from typed fixtures behind a replaceable repository shell.
 
 ## Product intent
 

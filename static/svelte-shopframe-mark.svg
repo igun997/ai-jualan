@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
-  <title>AIJualan</title>
+  <title>Svelte Shopframe</title>
   <rect width="64" height="64" rx="18" fill="#2d2926"/>
   <path d="M18 45 29.5 17h5L46 45h-7.2l-2-6H27.2l-2 6H18Zm11.2-11.5h5.6L32 25l-2.8 8.5Z" fill="#f7f4ef"/>
   <circle cx="45" cy="18" r="4" fill="#c9873a"/>
