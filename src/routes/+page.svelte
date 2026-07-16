@@ -1,4 +1,5 @@
 <script lang="ts">
+	import StorefrontFooter from '$lib/components/storefront/StorefrontFooter.svelte';
 	import StorefrontNav from '$lib/components/storefront/StorefrontNav.svelte';
 	import HomepageComposition from '$lib/components/storefront/homepage/HomepageComposition.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
@@ -66,3 +67,4 @@
 	homepage={data.homepage}
 	productHref={(product) => `/products/${product.slug}`}
 />
+<StorefrontFooter {...data.homepage.footer} />

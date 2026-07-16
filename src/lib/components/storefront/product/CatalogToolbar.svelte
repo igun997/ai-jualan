@@ -11,6 +11,7 @@
 		resultCount: number;
 		sort: CatalogSort;
 		showFilters?: boolean;
+		filterMode?: 'sheet' | 'sidebar';
 		appliedFilterCount?: number;
 		onSortChange?: (sort: CatalogSort) => void;
 		onFiltersOpen?: () => void;
@@ -21,6 +22,7 @@
 		resultCount,
 		sort = 'featured',
 		showFilters = false,
+		filterMode = 'sidebar',
 		appliedFilterCount = 0,
 		onSortChange,
 		onFiltersOpen
@@ -60,7 +62,11 @@
 			</Select.Root>
 		</label>
 		{#if showFilters}
-			<Button variant="outline" class="lg:hidden" onclick={onFiltersOpen}>
+			<Button
+				variant="outline"
+				class={filterMode === 'sidebar' ? 'lg:hidden' : undefined}
+				onclick={onFiltersOpen}
+			>
 				<HugeiconsIcon icon={FilterIcon} data-icon="inline-start" aria-hidden="true" />
 				{m.catalog_filter_button()}
 				{#if appliedFilterCount}<span class="sr-only"

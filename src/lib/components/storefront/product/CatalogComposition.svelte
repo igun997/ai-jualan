@@ -14,10 +14,19 @@
 		products: Product[];
 		gridState?: 'ready' | 'loading' | 'error';
 		pageSize?: number;
+		filterMode?: 'sheet' | 'sidebar';
+		showSidebarWhenFiltered?: boolean;
 		onRetry?: () => void;
 	}
 
-	let { products, gridState = 'ready', pageSize = 12, onRetry }: Props = $props();
+	let {
+		products,
+		gridState = 'ready',
+		pageSize = 12,
+		filterMode = 'sheet',
+		showSidebarWhenFiltered = false,
+		onRetry
+	}: Props = $props();
 	let filters = $state<ProductFilterState>({ minPrice: 0, maxPrice: 50000000, minRating: 0 });
 	let sort = $state<CatalogSort>('featured');
 	let page = $state(1);
@@ -46,6 +55,9 @@
 			filters.maxPrice < 50000000
 		].filter(Boolean).length
 	);
+	let sidebarVisible = $derived(
+		filterMode === 'sidebar' || (showSidebarWhenFiltered && appliedFilterCount > 0)
+	);
 
 	function updateFilters(next: ProductFilterState) {
 		filters = next;
@@ -69,20 +81,24 @@
 		resultCount={result.totalItems}
 		{sort}
 		showFilters
+		{filterMode}
 		{appliedFilterCount}
 		onSortChange={updateSort}
 		onFiltersOpen={() => (filtersOpen = true)}
 	/>
-	<div class="grid gap-8 lg:grid-cols-5">
-		<CatalogFilterSidebar
-			{categories}
-			{variants}
-			bind:filters
-			maxPrice={50000000}
-			onFiltersChange={updateFilters}
-			onClear={clearFilters}
-		/>
-		<div class="grid gap-6 lg:col-span-4">
+	<div class={sidebarVisible ? 'grid items-start gap-8 lg:grid-cols-4' : 'grid items-start gap-8'}>
+		{#if sidebarVisible}
+			<CatalogFilterSidebar
+				{categories}
+				{variants}
+				bind:filters
+				maxPrice={50000000}
+				hasActiveFilters={appliedFilterCount > 0}
+				onFiltersChange={updateFilters}
+				onClear={clearFilters}
+			/>
+		{/if}
+		<div class={sidebarVisible ? 'grid gap-6 lg:col-span-3' : 'grid gap-6'}>
 			{#if gridState === 'ready'}
 				{#if result.totalItems}
 					<ProductList products={result.items} {filters} columns={3} />

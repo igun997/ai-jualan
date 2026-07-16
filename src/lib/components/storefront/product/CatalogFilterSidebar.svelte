@@ -13,6 +13,7 @@
 		variants: Option[];
 		filters: ProductFilterState;
 		maxPrice: number;
+		hasActiveFilters?: boolean;
 		onFiltersChange?: (filters: ProductFilterState) => void;
 		onClear?: () => void;
 	}
@@ -21,6 +22,7 @@
 		variants,
 		filters = $bindable(),
 		maxPrice,
+		hasActiveFilters = false,
 		onFiltersChange,
 		onClear
 	}: Props = $props();
@@ -28,9 +30,11 @@
 
 <aside class="hidden lg:block" aria-label={m.product_filters_label()}>
 	<div class="sticky top-6 grid gap-5 rounded-2xl border bg-card p-5">
-		<div class="flex items-center justify-between gap-3">
+		<div class="flex flex-col items-start gap-2">
 			<h2 class="font-serif text-lg font-medium">{m.catalog_filter_button()}</h2>
-			<Button variant="ghost" size="sm" onclick={onClear}>{m.catalog_clear_filters()}</Button>
+			<Button variant="ghost" size="sm" disabled={!hasActiveFilters} onclick={onClear}
+				>{m.catalog_clear_filters()}</Button
+			>
 		</div>
 		<ProductFilters {categories} {variants} bind:filters {maxPrice} {onFiltersChange} />
 	</div>

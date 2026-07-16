@@ -7,6 +7,14 @@
 		component: StorefrontFooter,
 		tags: ['autodocs'],
 		args: {
+			ariaLabel: 'Storefront information',
+			promisesLabel: 'Store promises',
+			legalLabel: 'Legal',
+			support: {
+				title: 'Need a second opinion?',
+				description:
+					'Part compatibility, performance targets, and delivery questions answered by people.'
+			},
 			promises: [
 				{
 					id: 'delivery',

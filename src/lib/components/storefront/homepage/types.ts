@@ -1,5 +1,5 @@
 import type { Product } from '../domain';
-import type { MegaMenuGroup, NavLink } from '../types';
+import type { MegaMenuGroup, NavLink, StorefrontFooterData } from '../types';
 
 export interface HomepageMeta {
 	title: string;
@@ -79,4 +79,5 @@ export interface HomepageData {
 	editorialStories?: EditorialStoryData[];
 	servicePromises?: ServicePromise[];
 	newsletter?: NewsletterData;
+	footer: StorefrontFooterData;
 }

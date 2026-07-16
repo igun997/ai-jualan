@@ -27,6 +27,15 @@
 		onFiltersApply
 	}: Props = $props();
 	let draft = $state<ProductFilterState>({ ...filters });
+	let hasDraftFilters = $derived(
+		Boolean(
+			draft.categoryId ||
+			draft.variantId ||
+			draft.minRating > 0 ||
+			draft.minPrice > 0 ||
+			draft.maxPrice < maxPrice
+		)
+	);
 
 	function clear() {
 		draft = { minPrice: 0, maxPrice, minRating: 0, categoryId: undefined, variantId: undefined };
@@ -49,7 +58,7 @@
 			<ProductFilters {categories} {variants} bind:filters={draft} {maxPrice} />
 		</div>
 		<Sheet.Footer class="border-t sm:flex-row">
-			<Button variant="outline" class="w-full sm:w-auto" onclick={clear}
+			<Button variant="outline" class="w-full sm:w-auto" disabled={!hasDraftFilters} onclick={clear}
 				>{m.catalog_clear_filters()}</Button
 			>
 			<Button class="w-full sm:w-auto" onclick={apply}>{m.catalog_apply_filters()}</Button>

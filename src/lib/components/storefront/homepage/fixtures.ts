@@ -136,6 +136,70 @@ export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 				description: m.homepage_service_support_description({}, { locale })
 			}
 		],
+		footer: {
+			ariaLabel: m.footer_aria_label({}, { locale }),
+			promisesLabel: m.homepage_promises_label({}, { locale }),
+			legalLabel: m.footer_legal_label({}, { locale }),
+			promises: [
+				{
+					id: 'delivery',
+					title: m.homepage_service_delivery_title({}, { locale }),
+					description: m.homepage_service_delivery_description({}, { locale })
+				},
+				{
+					id: 'warranty',
+					title: m.homepage_service_returns_title({}, { locale }),
+					description: m.homepage_service_returns_description({}, { locale })
+				},
+				{
+					id: 'payments',
+					title: m.footer_payments_title({}, { locale }),
+					description: m.footer_payments_description({}, { locale })
+				},
+				{
+					id: 'support',
+					title: m.homepage_service_support_title({}, { locale }),
+					description: m.homepage_service_support_description({}, { locale })
+				}
+			],
+			linkGroups: [
+				{
+					label: m.footer_shop_label({}, { locale }),
+					links: [
+						{ label: m.homepage_nav_travel({}, { locale }), href: '/collections?category=laptops' },
+						{
+							label: m.homepage_nav_footwear({}, { locale }),
+							href: '/collections?category=desktops'
+						}
+					]
+				},
+				{
+					label: m.footer_support_label({}, { locale }),
+					links: [
+						{
+							label: m.homepage_nav_delivery_returns({}, { locale }),
+							href: '/help/delivery-and-returns'
+						},
+						{ label: m.homepage_nav_contact_support({}, { locale }), href: '/help/contact' }
+					]
+				}
+			],
+			paymentLabels: [
+				m.footer_payment_bank_transfer({}, { locale }),
+				m.footer_payment_card({}, { locale }),
+				m.footer_payment_ewallet({}, { locale })
+			],
+			support: {
+				title: m.footer_support_title({}, { locale }),
+				description: m.footer_support_description({}, { locale })
+			},
+			contact: { label: m.footer_contact_label({}, { locale }), href: '/help/contact' },
+			legalLinks: [
+				{ label: m.footer_privacy_label({}, { locale }), href: '/privacy' },
+				{ label: m.footer_terms_label({}, { locale }), href: '/terms' }
+			],
+			copyright: `© ${new Date().getFullYear()} Svelte Shopframe`
+		},
 		newsletter: {
 			title: m.homepage_newsletter_title({}, { locale }),
 			description: m.homepage_newsletter_description({}, { locale }),
