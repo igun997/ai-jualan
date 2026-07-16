@@ -1,6 +1,7 @@
 <script lang="ts">
 	import StorefrontNav from '$lib/components/storefront/StorefrontNav.svelte';
 	import HomepageComposition from '$lib/components/storefront/homepage/HomepageComposition.svelte';
+	import { localizeHref } from '$lib/paraglide/runtime';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -8,6 +9,19 @@
 	const jsonLdOpen = '<script type="application/ld+json">';
 	const jsonLdClose = '</scr' + 'ipt>';
 
+	let canonicalOrigin = $derived(new URL(data.canonicalUrl).origin);
+	let englishUrl = $derived(
+		new URL(
+			localizeHref(data.homepage.meta.canonicalPath, { locale: 'en' }),
+			canonicalOrigin
+		).toString()
+	);
+	let indonesianUrl = $derived(
+		new URL(
+			localizeHref(data.homepage.meta.canonicalPath, { locale: 'id' }),
+			canonicalOrigin
+		).toString()
+	);
 	let structuredData = $derived(
 		`${jsonLdOpen}${JSON.stringify({
 			'@context': 'https://schema.org',
@@ -23,6 +37,9 @@
 	<title>{data.homepage.meta.title}</title>
 	<meta name="description" content={data.homepage.meta.description} />
 	<link rel="canonical" href={data.canonicalUrl} />
+	<link rel="alternate" hreflang="en" href={englishUrl} />
+	<link rel="alternate" hreflang="id" href={indonesianUrl} />
+	<link rel="alternate" hreflang="x-default" href={englishUrl} />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content={data.homepage.meta.title} />
 	<meta property="og:description" content={data.homepage.meta.description} />
