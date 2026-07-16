@@ -15,7 +15,13 @@
 		maxPrice: number;
 		onFiltersChange?: (filters: ProductFilterState) => void;
 	}
-	let { categories, variants, filters = $bindable(), maxPrice, onFiltersChange }: Props = $props();
+	let {
+		categories = [],
+		variants = [],
+		filters = $bindable(),
+		maxPrice,
+		onFiltersChange
+	}: Props = $props();
 	let priceRange = $derived([filters.minPrice, filters.maxPrice]);
 	function update(patch: Partial<ProductFilterState>) {
 		filters = { ...filters, ...patch };
