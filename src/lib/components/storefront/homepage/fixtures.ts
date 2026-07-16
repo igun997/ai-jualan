@@ -19,14 +19,19 @@ export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 			categories: [
 				{
 					label: m.homepage_nav_travel({}, { locale }),
-					links: [{ label: m.homepage_nav_weekenders({}, { locale }), href: '/collections/travel' }]
+					links: [
+						{
+							label: m.homepage_nav_weekenders({}, { locale }),
+							href: '/collections?category=laptops'
+						}
+					]
 				},
 				{
 					label: m.homepage_nav_footwear({}, { locale }),
 					links: [
 						{
 							label: m.homepage_nav_everyday_sneakers({}, { locale }),
-							href: '/collections/footwear'
+							href: '/collections?category=desktops'
 						}
 					]
 				}
@@ -55,8 +60,8 @@ export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 				title: m.homepage_hero_one_title({}, { locale }),
 				description: m.homepage_hero_one_description({}, { locale }),
 				image:
-					'https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=1600&q=85',
-				href: '/collections/travel',
+					'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1600&q=85',
+				href: '/collections?category=laptops',
 				cta: m.homepage_hero_one_cta({}, { locale })
 			},
 			{
@@ -65,8 +70,8 @@ export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 				title: m.homepage_hero_two_title({}, { locale }),
 				description: m.homepage_hero_two_description({}, { locale }),
 				image:
-					'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1600&q=85',
-				href: '/collections/everyday',
+					'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1600&q=85',
+				href: '/collections?category=desktops',
 				cta: m.homepage_hero_two_cta({}, { locale })
 			}
 		],
@@ -78,14 +83,14 @@ export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 		categories: [
 			{
 				label: m.homepage_nav_travel({}, { locale }),
-				href: '/collections/travel',
-				image: productImages.canvasWeekender[0],
+				href: '/collections?category=laptops',
+				image: productImages.laptop[0],
 				imageAlt: m.homepage_category_travel_alt({}, { locale })
 			},
 			{
 				label: m.homepage_nav_footwear({}, { locale }),
-				href: '/collections/footwear',
-				image: productImages.everydaySneaker[0],
+				href: '/collections?category=desktops',
+				image: productImages.desktop[0],
 				imageAlt: m.homepage_category_footwear_alt({}, { locale })
 			}
 		],
