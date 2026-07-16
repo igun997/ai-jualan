@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { Button } from '$lib/components/ui/button';
+	import { getLocale } from '$lib/paraglide/runtime';
+	import { localizeInternalHref } from '$lib/i18n/links';
 	import { cn } from '$lib/utils';
 	import type { EditorialStoryData } from './types';
 
@@ -9,6 +11,7 @@
 	}
 
 	let { story, onSelect }: Props = $props();
+	let locale = $derived(getLocale());
 </script>
 
 <article
@@ -29,6 +32,10 @@
 		</p>
 		<h2 class="font-heading text-3xl leading-tight sm:text-4xl">{story.title}</h2>
 		<p class="max-w-prose text-base leading-7 text-muted-foreground">{story.description}</p>
-		<Button href={story.href} class="w-fit" onclick={() => onSelect?.(story)}>{story.cta}</Button>
+		<Button
+			href={localizeInternalHref(story.href, locale)}
+			class="w-fit"
+			onclick={() => onSelect?.(story)}>{story.cta}</Button
+		>
 	</div>
 </article>

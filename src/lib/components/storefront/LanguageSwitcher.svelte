@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages';
 	import type { StorefrontLocale } from '$lib/server/i18n/default-locale';
-	import { localizeInternalHref } from '$lib/i18n/links';
+	import { localePreferenceHref, localizeInternalHref } from '$lib/i18n/links';
 	import { cn } from '$lib/utils';
 
 	interface Props {
@@ -21,7 +21,11 @@
 <nav aria-label={m.language_switcher_label()} class={cn('flex items-center gap-1', className)}>
 	{#each languages as language (language.locale)}
 		<a
-			href={localizeInternalHref(currentPath, language.locale)}
+			href={localePreferenceHref(
+				localizeInternalHref(currentPath, language.locale),
+				language.locale
+			)}
+			data-sveltekit-reload
 			aria-current={currentLocale === language.locale ? 'page' : undefined}
 			aria-label={language.label}
 			class={cn(

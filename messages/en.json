@@ -122,5 +122,22 @@
 	"demo_user_id": "Your user ID is {userId}.",
 	"demo_sign_out": "Sign out",
 	"demo_login": "Login",
-	"demo_register": "Register"
+	"demo_register": "Register",
+	"product_add_to_cart": "Add to cart",
+	"product_sales_count": "{count} sold",
+	"product_no_compare_price": "No compare price",
+	"product_collection_empty": "No products in this collection yet.",
+	"homepage_categories_empty": "No categories are available yet.",
+	"review_count": "{count} reviews",
+	"review_post": "Post review",
+	"review_validation": "Choose a rating and write a comment.",
+	"checkout_order_confirmed": "Your order is confirmed",
+	"error_not_found_title": "This page is not here.",
+	"error_not_found_description": "The address may have changed, or the item is no longer available.",
+	"error_unavailable_title": "We could not open this page.",
+	"error_unavailable_description": "Return to the storefront and continue browsing considered products.",
+	"demo_email": "Email",
+	"demo_password": "Password",
+	"demo_name_registration": "Name (for registration)",
+	"demo_greeting": "Hi, {name}!"
 }

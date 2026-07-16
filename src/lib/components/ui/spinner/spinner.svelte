@@ -2,6 +2,7 @@
 	import { Loading03Icon } from '@hugeicons/core-free-icons';
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import { cn } from '$lib/utils.js';
+	import { m } from '$lib/paraglide/messages';
 
 	interface Props {
 		class?: string;
@@ -16,7 +17,7 @@
 	icon={Loading03Icon}
 	strokeWidth={2}
 	{role}
-	aria-label="Loading"
+	aria-label={m.spinner_loading()}
 	data-icon={dataIcon}
 	class={cn('size-4 animate-spin', className)}
 />

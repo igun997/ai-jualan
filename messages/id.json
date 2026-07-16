@@ -122,5 +122,22 @@
 	"demo_user_id": "ID pengguna Anda adalah {userId}.",
 	"demo_sign_out": "Keluar",
 	"demo_login": "Masuk",
-	"demo_register": "Daftar"
+	"demo_register": "Daftar",
+	"product_add_to_cart": "Tambah ke keranjang",
+	"product_sales_count": "{count} terjual",
+	"product_no_compare_price": "Tidak ada harga pembanding",
+	"product_collection_empty": "Belum ada produk dalam koleksi ini.",
+	"homepage_categories_empty": "Belum ada kategori tersedia.",
+	"review_count": "{count} ulasan",
+	"review_post": "Kirim ulasan",
+	"review_validation": "Pilih penilaian dan tulis komentar.",
+	"checkout_order_confirmed": "Pesanan Anda dikonfirmasi",
+	"error_not_found_title": "Halaman ini tidak ditemukan.",
+	"error_not_found_description": "Alamat mungkin berubah, atau barang tidak lagi tersedia.",
+	"error_unavailable_title": "Kami tidak dapat membuka halaman ini.",
+	"error_unavailable_description": "Kembali ke etalase dan lanjutkan menjelajahi produk pilihan.",
+	"demo_email": "Email",
+	"demo_password": "Kata sandi",
+	"demo_name_registration": "Nama (untuk pendaftaran)",
+	"demo_greeting": "Halo, {name}!"
 }

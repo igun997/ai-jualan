@@ -2,6 +2,8 @@
 	import { DeliveryTruck01Icon } from '@hugeicons/core-free-icons';
 	import { HugeiconsIcon } from '@hugeicons/svelte';
 	import { Button } from '$lib/components/ui/button';
+	import { getLocale } from '$lib/paraglide/runtime';
+	import { localizeInternalHref } from '$lib/i18n/links';
 	import { cn } from '$lib/utils';
 
 	interface Props {
@@ -12,6 +14,7 @@
 	}
 
 	let { label, href, class: className, onSelect }: Props = $props();
+	let locale = $derived(getLocale());
 </script>
 
 <aside
@@ -24,7 +27,7 @@
 		<Button
 			variant="link"
 			class="h-auto max-w-full gap-2 rounded-md px-0 py-0 text-secondary-foreground whitespace-normal hover:bg-transparent hover:text-secondary-foreground"
-			{href}
+			href={localizeInternalHref(href, locale)}
 			onclick={onSelect}
 		>
 			<HugeiconsIcon icon={DeliveryTruck01Icon} aria-hidden="true" class="size-4" />

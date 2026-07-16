@@ -5,6 +5,9 @@
 	import { Button } from '$lib/components/ui/button';
 	import { cn } from '$lib/utils';
 	import * as Card from '$lib/components/ui/card';
+	import { m } from '$lib/paraglide/messages';
+	import { getLocale } from '$lib/paraglide/runtime';
+	import { localizeInternalHref } from '$lib/i18n/links';
 	import { formatMoney, getDiscountPercent, type Product } from '../domain';
 
 	interface Props {
@@ -21,6 +24,8 @@
 	);
 	let primaryImage = $derived(product.images[0] ?? '');
 	let secondaryImage = $derived(product.images[1]);
+	let locale = $derived(getLocale());
+	let priceLocale = $derived(locale === 'id' ? 'id-ID' : 'en-US');
 </script>
 
 <Card.Root
@@ -28,7 +33,7 @@
 	data-product-id={product.id}
 >
 	<a
-		href={productHref(product)}
+		href={localizeInternalHref(productHref(product), locale)}
 		onclick={() => onSelect?.(product)}
 		class="relative block aspect-[4/5] overflow-hidden rounded-t-2xl bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 	>
@@ -47,7 +52,8 @@
 			/>
 		{/if}
 		{#if discount}<Badge class="absolute left-3 top-3" variant="secondary">-{discount}%</Badge>{/if}
-		{#if product.stock === 0}<Badge class="absolute right-3 top-3">Sold out</Badge>{/if}
+		{#if product.stock === 0}<Badge class="absolute right-3 top-3">{m.product_sold_out()}</Badge
+			>{/if}
 	</a>
 	<Card.Content
 		class={cn('flex flex-col gap-2 px-4 pt-3 pb-4 sm:px-5 sm:pt-4 sm:pb-5', fill && 'h-full')}
@@ -55,21 +61,25 @@
 		<div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
 			<span class="truncate uppercase tracking-[0.12em]">{product.categoryLabel}</span>
 			<span class="shrink-0" class:invisible={product.salesCount === 0}
-				>{product.salesCount.toLocaleString('id-ID')} sold</span
+				>{m.product_sales_count({ count: product.salesCount.toLocaleString(priceLocale) })}</span
 			>
 		</div>
 		<a
-			href={productHref(product)}
+			href={localizeInternalHref(productHref(product), locale)}
 			onclick={() => onSelect?.(product)}
 			class="line-clamp-2 text-sm font-semibold leading-5 hover:underline sm:text-base"
 			>{product.title}</a
 		>
 		<div class="grid gap-0.5">
-			<span class="text-sm font-semibold sm:text-base">{formatMoney(product.price)}</span>
+			<span class="text-sm font-semibold sm:text-base"
+				>{formatMoney(product.price, priceLocale)}</span
+			>
 			<span
 				class="text-xs text-muted-foreground line-through"
 				class:invisible={!product.compareAtPrice}
-				>{product.compareAtPrice ? formatMoney(product.compareAtPrice) : 'No compare price'}</span
+				>{product.compareAtPrice
+					? formatMoney(product.compareAtPrice, priceLocale)
+					: m.product_no_compare_price()}</span
 			>
 		</div>
 		<div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -96,7 +106,7 @@
 				data-icon="inline-start"
 				icon={ShoppingCart01Icon}
 				aria-hidden="true"
-			/>{product.stock === 0 ? 'Sold out' : 'Add to cart'}</Button
+			/>{product.stock === 0 ? m.product_sold_out() : m.product_add_to_cart()}</Button
 		>
 	</Card.Content>
 </Card.Root>

@@ -5,6 +5,7 @@
 	import * as Empty from '$lib/components/ui/empty';
 	import type { Review } from '../domain';
 	import CommentBox, { type CommentDraft } from './CommentBox.svelte';
+	import { m } from '$lib/paraglide/messages';
 	interface Props {
 		reviews?: Review[];
 		onCommentSubmit?: (draft: CommentDraft) => void;
@@ -13,10 +14,10 @@
 	let { reviews = [], onCommentSubmit, showCommentBox = true }: Props = $props();
 </script>
 
-<section class="grid gap-5" aria-label="Customer reviews">
+<section class="grid gap-5" aria-label={m.reviews_label()}>
 	<div class="flex items-center justify-between">
-		<h2 class="font-heading text-xl">Reviews</h2>
-		<span class="text-sm text-muted-foreground">{reviews.length} reviews</span>
+		<h2 class="font-heading text-xl">{m.reviews_title()}</h2>
+		<span class="text-sm text-muted-foreground">{m.review_count({ count: reviews.length })}</span>
 	</div>
 	{#if reviews.length}<div class="grid gap-5">
 			{#each reviews as review (review.id)}<article class="grid gap-3 border-b pb-5 last:border-0">
@@ -46,8 +47,8 @@
 			><Empty.Header
 				><Empty.Media variant="icon"
 					><HugeiconsIcon icon={Comment01Icon} aria-hidden="true" /></Empty.Media
-				><Empty.Title>No reviews yet</Empty.Title><Empty.Description
-					>Be first to share how this product fits your day.</Empty.Description
+				><Empty.Title>{m.reviews_empty_title()}</Empty.Title><Empty.Description
+					>{m.reviews_empty_description()}</Empty.Description
 				></Empty.Header
 			></Empty.Root
 		>{/if}

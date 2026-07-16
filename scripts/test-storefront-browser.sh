@@ -3,7 +3,7 @@ set -euo pipefail
 
 PORT="${STOREFRONT_BROWSER_PORT:-4173}"
 BASE_URL="http://127.0.0.1:${PORT}"
-SESSION="storefront-browser-test"
+SESSION="storefront-browser-test-$$"
 SERVER_LOG="$(mktemp)"
 SERVER_PID=""
 
@@ -36,25 +36,36 @@ assert_equals() {
 	fi
 }
 
-bun run dev -- --host 127.0.0.1 --port "$PORT" >"$SERVER_LOG" 2>&1 &
+DEFAULT_LOCALE=id bun run dev -- --host 127.0.0.1 --port "$PORT" >"$SERVER_LOG" 2>&1 &
 SERVER_PID=$!
 
 for _ in {1..30}; do
-	if curl --silent --fail "$BASE_URL/" >/dev/null; then
+	if curl --silent --fail "$BASE_URL/id/" >/dev/null; then
 		break
 	fi
 	sleep 1
 done
 
-if ! curl --silent --fail "$BASE_URL/" >/dev/null; then
+if ! curl --silent --fail "$BASE_URL/id/" >/dev/null; then
 	cat "$SERVER_LOG" >&2
 	exit 1
 fi
 
+browser cookies clear
 browser open "$BASE_URL/"
 browser set viewport 1440 1000
 browser wait --load networkidle
 browser snapshot -i >/dev/null
+
+assert_equals "http://127.0.0.1:$PORT/id" "$(browser get url)" "root URL did not resolve to Indonesian"
+assert_equals "id" "$(browser_eval "document.documentElement.lang")" "Indonesian document language is missing"
+assert_equals "/id/collections/travel" "$(browser_eval "document.querySelector('nav[aria-label=\"Mulai dari yang Anda butuhkan\"] a')?.getAttribute('href')")" "Indonesian category link did not preserve locale"
+english_href="$(browser_eval "document.querySelector('header a[aria-label=\"Inggris\"]')?.getAttribute('href')")"
+browser find first 'header a[aria-label="Inggris"]' click
+browser wait --load networkidle
+english_url="$(browser get url)"
+assert_equals "http://127.0.0.1:$PORT/" "$english_url" "English switch did not return to canonical root from $english_href (got $english_url)"
+assert_equals "en" "$(browser_eval "document.documentElement.lang")" "English document language is missing"
 
 hero_before="$(browser_eval "document.querySelector('h1')?.textContent")"
 browser find role button click --name "Next slide"
