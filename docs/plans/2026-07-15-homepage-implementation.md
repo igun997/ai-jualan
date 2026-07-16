@@ -24,7 +24,7 @@ Define assertions that `getHomepage()` returns a title, description, canonical p
 
 ```ts
 const homepage = await getHomepage();
-expect(homepage.meta.title).toContain('AI Jualan');
+expect(homepage.meta.title).toContain('Svelte Shopframe');
 expect(homepage.productRails.some((rail) => rail.products.length > 0)).toBe(true);
 expect(homepage.categories.every((category) => category.href.startsWith('/'))).toBe(true);
 ```

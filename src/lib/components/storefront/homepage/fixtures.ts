@@ -15,7 +15,7 @@ export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 				'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1600&q=85'
 		},
 		navigation: {
-			logo: { label: 'AI Jualan', href: '/' },
+			logo: { label: 'Svelte Shopframe', href: '/' },
 			categories: [
 				{
 					label: m.homepage_nav_travel({}, { locale }),

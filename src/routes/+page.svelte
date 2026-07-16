@@ -26,7 +26,7 @@
 		`${jsonLdOpen}${JSON.stringify({
 			'@context': 'https://schema.org',
 			'@type': 'WebSite',
-			name: 'AI Jualan',
+			name: 'Svelte Shopframe',
 			url: data.canonicalUrl,
 			description: data.homepage.meta.description
 		}).replace(/</g, '\\u003c')}${jsonLdClose}`

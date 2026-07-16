@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "aijualan",
+      "name": "svelte-shopframe",
       "dependencies": {
         "@tanstack/store": "^0.11.0",
         "@tanstack/svelte-store": "^0.12.0",

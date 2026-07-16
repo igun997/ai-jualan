@@ -15,7 +15,7 @@
 </script>
 
 <svelte:head>
-	<title>{page.status} | AI Jualan</title>
+	<title>{page.status} | Svelte Shopframe</title>
 	<meta name="robots" content={page.status === 404 ? 'noindex' : 'noindex, nofollow'} />
 </svelte:head>
 

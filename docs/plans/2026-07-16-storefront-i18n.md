@@ -2,7 +2,7 @@
 
 > **REQUIRED SUB-SKILL:** Use the executing-plans skill to implement this plan task-by-task.
 
-**Goal:** Render every current AIJualan user-facing surface in English and Indonesian, switchable with localized URLs and an environment-controlled root-language default.
+**Goal:** Render every current Svelte Shopframe user-facing surface in English and Indonesian, switchable with localized URLs and an environment-controlled root-language default.
 
 **Architecture:** Keep Paraglide as translation source; never edit generated `src/lib/paraglide/`. Canonical English remains Paraglide base locale; Indonesian uses `/id/...`. `DEFAULT_LOCALE` selects root behavior: `en` serves `/`, while `id` redirects `/` to `/id/` so a root visit renders Indonesian. Storefront data stays canonical in typed fixtures; locale-specific fixture factories and message functions supply translated metadata and copy at request/render time. A reusable switcher emits localized links that preserve current path, query, and hash.
 

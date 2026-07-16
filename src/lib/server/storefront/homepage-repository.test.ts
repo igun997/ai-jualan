@@ -6,7 +6,7 @@ import { getHomepage } from './homepage-repository';
 test('returns homepage data required for server-rendered discovery', async () => {
 	const homepage = await getHomepage('en');
 
-	expect(homepage.meta.title).toContain('AI Jualan');
+	expect(homepage.meta.title).toContain('Svelte Shopframe');
 	expect(homepage.meta.description.length).toBeGreaterThan(0);
 	expect(homepage.meta.canonicalPath).toBe('/');
 	expect(homepage.heroSlides.length).toBeGreaterThan(0);

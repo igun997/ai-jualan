@@ -1,7 +1,7 @@
 import { localizeUrl } from '$lib/paraglide/runtime';
 import type { StorefrontLocale } from '$lib/server/i18n/default-locale';
 
-const internalOrigin = 'https://aijualan.local';
+const internalOrigin = 'https://svelte-shopframe.local';
 
 export function localizeInternalHref(href: string, locale: StorefrontLocale): string {
 	if (!href.startsWith('/') || href.startsWith('//')) return href;

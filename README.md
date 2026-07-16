@@ -1,4 +1,4 @@
-# AI Jualan
+# Svelte Shopframe
 
 Composable e-commerce frontend built with SvelteKit. Current focus: responsive customer storefront, then seller dashboard. Backend follows after frontend workflows are validated.
 
@@ -33,7 +33,7 @@ DEFAULT_LOCALE="en" # `/` serves English
 # DEFAULT_LOCALE="id" # `/` redirects to `/id/`
 ```
 
-Language controls preserve current route, query, and hash. A switch choice persists in the `AIJUALAN_LOCALE` cookie.
+Language controls preserve current route, query, and hash. A switch choice persists in the `SVELTE_SHOPFRAME_LOCALE` cookie.
 
 ## Quality gates
 

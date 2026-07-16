@@ -12,7 +12,7 @@ import {
 	type StorefrontLocale
 } from '$lib/server/i18n/default-locale';
 
-const localePreferenceCookie = 'AIJUALAN_LOCALE';
+const localePreferenceCookie = 'SVELTE_SHOPFRAME_LOCALE';
 
 function parseLocale(value: string | null): StorefrontLocale | undefined {
 	return storefrontLocales.find((locale) => locale === value);

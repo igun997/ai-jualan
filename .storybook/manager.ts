@@ -4,9 +4,9 @@ import { create } from 'storybook/theming';
 addons.setConfig({
 	theme: create({
 		base: 'light',
-		brandTitle: 'AIJualan · Storefront System',
+		brandTitle: 'Svelte Shopframe · Storefront System',
 		brandUrl: 'https://github.com/igun997/ai-jualan',
-		brandImage: '/aijualan-mark.svg',
+		brandImage: '/svelte-shopframe-mark.svg',
 		colorPrimary: '#2d2926',
 		colorSecondary: '#c9873a',
 		appBg: '#f7f4ef',
