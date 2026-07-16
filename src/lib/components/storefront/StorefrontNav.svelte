@@ -10,7 +10,9 @@
 	import { onMount } from 'svelte';
 	import * as Sheet from '$lib/components/ui/sheet';
 	import CartPanel from './CartPanel.svelte';
+	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import { HugeiconsIcon } from '@hugeicons/svelte';
+	import type { StorefrontLocale } from '$lib/server/i18n/default-locale';
 	import type {
 		BrandSearchResult,
 		MegaMenuGroup,
@@ -28,6 +30,8 @@
 		products?: ProductSearchResult[];
 		searchHref?: string;
 		accountHref?: string;
+		currentPath?: string;
+		locale?: StorefrontLocale;
 		onSearch?: (query: string) => Promise<SearchResults>;
 	}
 	let {
@@ -40,6 +44,8 @@
 		products = [],
 		searchHref = '/search',
 		accountHref = '/account',
+		currentPath = '/',
+		locale = 'en',
 		onSearch
 	}: Props = $props();
 	let query = $state('');
@@ -169,6 +175,7 @@
 				</div>{/if}
 		</div>
 		<nav class="ml-auto hidden items-center gap-1 md:flex">
+			<LanguageSwitcher {currentPath} currentLocale={locale} />
 			<a aria-label="Account" class="rounded-full p-2 hover:bg-muted" href={accountHref}
 				><HugeiconsIcon icon={UserIcon} aria-hidden="true" class="size-5" /></a
 			>
@@ -230,6 +237,7 @@
 				></Sheet.Header
 			>
 			<div class="grid gap-2 p-4">
+				<LanguageSwitcher {currentPath} currentLocale={locale} class="mb-2" />
 				{#each categories as group (group.label)}<a
 						class="rounded-xl px-3 py-3 hover:bg-muted"
 						href={group.links[0]?.href ?? '#'}>{group.label}</a
@@ -320,6 +328,7 @@
 				></Sheet.Header
 			>
 			<div class="grid gap-2 p-4">
+				<LanguageSwitcher {currentPath} currentLocale={locale} class="mb-2" />
 				{#each helpItems as item (item.label)}<a
 						class="rounded-xl px-3 py-3 hover:bg-muted"
 						href={item.href}>{item.label}</a

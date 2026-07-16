@@ -60,6 +60,7 @@
 	helpItems={data.homepage.navigation.helpItems}
 	accountHref={data.homepage.navigation.accountHref}
 	searchHref={data.homepage.navigation.searchHref}
+	locale={data.locale}
 />
 <HomepageComposition
 	homepage={data.homepage}
