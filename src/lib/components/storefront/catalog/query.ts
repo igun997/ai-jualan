@@ -1,7 +1,7 @@
 export type CatalogSort = 'featured' | 'price-asc' | 'price-desc' | 'rating';
 
 export interface CatalogQuery {
-	categoryId?: string;
+	categoryIds: string[];
 	minPrice: number;
 	maxPrice: number;
 	minRating: number;
@@ -11,6 +11,7 @@ export interface CatalogQuery {
 }
 
 export const defaultCatalogQuery: CatalogQuery = {
+	categoryIds: [],
 	minPrice: 0,
 	maxPrice: Infinity,
 	minRating: 0,
@@ -23,7 +24,12 @@ function optionalValue(value: string | null) {
 	return normalized || undefined;
 }
 
+function optionalValues(values: string[]) {
+	return [...new Set(values.map((value) => value.trim()).filter(Boolean))];
+}
+
 function numberValue(value: string | null, fallback: number, minimum = 0) {
+	if (value === null || value.trim() === '') return fallback;
 	const parsed = Number(value);
 	return Number.isFinite(parsed) && parsed >= minimum ? parsed : fallback;
 }
@@ -32,7 +38,7 @@ export function parseCatalogQuery(searchParams: URLSearchParams): CatalogQuery {
 	const sort = searchParams.get('sort');
 
 	return {
-		categoryId: optionalValue(searchParams.get('category')),
+		categoryIds: optionalValues(searchParams.getAll('category')),
 		minPrice: numberValue(searchParams.get('minPrice'), 0),
 		maxPrice: numberValue(searchParams.get('maxPrice'), Infinity),
 		minRating: numberValue(searchParams.get('rating'), 0),
@@ -42,9 +48,17 @@ export function parseCatalogQuery(searchParams: URLSearchParams): CatalogQuery {
 	};
 }
 
+export function constrainCatalogQuery(query: CatalogQuery, maximumPrice: number): CatalogQuery {
+	return {
+		...query,
+		minPrice: Math.min(query.minPrice, maximumPrice),
+		maxPrice: Math.min(query.maxPrice, maximumPrice)
+	};
+}
+
 export function serializeCatalogQuery(query: CatalogQuery): URLSearchParams {
 	const searchParams = new URLSearchParams();
-	if (query.categoryId) searchParams.set('category', query.categoryId);
+	for (const categoryId of query.categoryIds) searchParams.append('category', categoryId);
 	if (query.minPrice > 0) searchParams.set('minPrice', String(query.minPrice));
 	if (Number.isFinite(query.maxPrice)) searchParams.set('maxPrice', String(query.maxPrice));
 	if (query.minRating > 0) searchParams.set('rating', String(query.minRating));

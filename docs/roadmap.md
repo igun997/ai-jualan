@@ -21,7 +21,7 @@ Frontend validates customer and seller workflows before backend contracts. Each 
 ### Route delivery
 
 - [x] Homepage: SSR campaign banners, category discovery, featured/recently viewed rails, editorial content, service promises, newsletter, SEO metadata, and browser regression coverage.
-- [ ] Catalog route: SSR collection shell, URL-backed sort/filter/pagination, skeleton/loading, empty, and error states.
+- [x] Catalog route: SSR collection shell, URL-backed sort/filter/pagination, skeleton/loading, empty, and error states.
 - [ ] Product detail route: media gallery, variant and quantity selection, add-to-cart feedback, related products.
 - [ ] Checkout route: cart-to-checkout handoff, address capture, step navigation, review confirmation, and success state.
 - [ ] Customer account: authentication UI, profile, addresses, order history/detail, wishlist.

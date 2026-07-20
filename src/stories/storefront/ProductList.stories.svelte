@@ -7,7 +7,7 @@
 		minPrice: 0,
 		maxPrice: 20000000,
 		minRating: 0,
-		categoryId: undefined,
+		categoryIds: [],
 		variantId: undefined
 	};
 	const { Story } = defineMeta({

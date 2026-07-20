@@ -5,6 +5,7 @@
 @source '../lib';
 @source '../lib/components/storefront/homepage';
 @source '../lib/components/storefront/layout';
+@source '../lib/components/storefront/catalog';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/merriweather';
 

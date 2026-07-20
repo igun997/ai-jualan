@@ -3,7 +3,7 @@ import { getCatalog } from './catalog-repository';
 
 test('returns localized filtered catalog data with pagination metadata', async () => {
 	const catalog = await getCatalog('id', {
-		categoryId: 'travel',
+		categoryIds: ['travel'],
 		minPrice: 0,
 		maxPrice: Infinity,
 		minRating: 0,
@@ -20,7 +20,7 @@ test('returns localized filtered catalog data with pagination metadata', async (
 
 test('returns empty result for a valid unmatched filter', async () => {
 	const catalog = await getCatalog('en', {
-		categoryId: 'travel',
+		categoryIds: ['travel'],
 		minPrice: 0,
 		maxPrice: Infinity,
 		minRating: 5,
