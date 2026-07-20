@@ -8,6 +8,7 @@
 		UserIcon
 	} from '@hugeicons/core-free-icons';
 	import { onMount } from 'svelte';
+	import { useStore } from '@tanstack/svelte-store';
 	import * as Sheet from '$lib/components/ui/sheet';
 	import CartPanel from './CartPanel.svelte';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
@@ -15,6 +16,7 @@
 	import type { StorefrontLocale } from '$lib/server/i18n/default-locale';
 	import { m } from '$lib/paraglide/messages';
 	import { localizeInternalHref } from '$lib/i18n/links';
+	import { cartStore } from '$lib/stores/cart';
 	import type {
 		BrandSearchResult,
 		MegaMenuGroup,
@@ -41,7 +43,7 @@
 		categories = [],
 		mobileItems = [],
 		helpItems = [],
-		cartCount = 0,
+		cartCount,
 		brands = [],
 		products = [],
 		searchHref = '/search',
@@ -59,6 +61,10 @@
 	let shopMenu: HTMLDetailsElement;
 	let cartMenu: HTMLDetailsElement;
 	let searchContainer: HTMLDivElement;
+	const cart = useStore(cartStore);
+	let resolvedCartCount = $derived(
+		cartCount ?? cart.current.items.reduce((count, item) => count + item.quantity, 0)
+	);
 	onMount(() => {
 		function closeOutside(event: PointerEvent) {
 			const target = event.target as Node;
@@ -199,13 +205,13 @@
 						icon={ShoppingCart01Icon}
 						aria-hidden="true"
 						class="size-5"
-					/>{#if cartCount}<span
+					/>{#if resolvedCartCount}<span
 							class="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-primary text-xs text-primary-foreground"
-							>{cartCount}</span
+							>{resolvedCartCount}</span
 						>{/if}</summary
 				>
 				<div class="absolute right-0 top-11 z-30 w-96 rounded-xl border bg-popover shadow-xl">
-					<CartPanel />
+					<CartPanel checkoutHref={localize('/checkout')} />
 				</div>
 			</details>
 		</nav>
@@ -215,16 +221,16 @@
 					icon={ShoppingCart01Icon}
 					aria-hidden="true"
 					class="size-5"
-				/>{#if cartCount}<span
+				/>{#if resolvedCartCount}<span
 						class="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-primary text-xs text-primary-foreground"
-						>{cartCount}</span
+						>{resolvedCartCount}</span
 					>{/if}</Sheet.Trigger
 			><Sheet.Content side="bottom" class="h-[100dvh] max-w-none rounded-none"
 				><Sheet.Header
 					><Sheet.Title>{m.cart_title()}</Sheet.Title><Sheet.Description
 						>{m.cart_description()}</Sheet.Description
 					></Sheet.Header
-				><CartPanel /></Sheet.Content
+				><CartPanel checkoutHref={localize('/checkout')} /></Sheet.Content
 			></Sheet.Root
 		>
 	</div>

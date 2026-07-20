@@ -2,6 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import StorefrontNav from '$lib/components/storefront/StorefrontNav.svelte';
 	import { cartActions } from '$lib/stores/cart';
+	import { products as storefrontProducts } from '$lib/components/storefront/fixtures';
 	const categories = [
 		{
 			label: 'Women',
@@ -53,13 +54,7 @@
 			href: '#'
 		}
 	];
-	cartActions.add({
-		id: 'canvas-weekender',
-		name: 'Canvas Weekender',
-		price: 129,
-		image:
-			'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=80&q=80'
-	});
+	cartActions.add({ product: storefrontProducts[0]!, variantId: 'natural', quantity: 2 });
 	const defaultArgs = {
 		logo: { label: 'Svelte Shopframe', href: '#' },
 		categories,
