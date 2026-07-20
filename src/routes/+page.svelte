@@ -2,6 +2,7 @@
 	import StorefrontNav from '$lib/components/storefront/StorefrontNav.svelte';
 	import HomepageComposition from '$lib/components/storefront/homepage/HomepageComposition.svelte';
 	import { localizeHref } from '$lib/paraglide/runtime';
+	import { cartActions } from '$lib/stores/cart';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -65,4 +66,9 @@
 <HomepageComposition
 	homepage={data.homepage}
 	productHref={(product) => `/products/${product.slug}`}
+	onAddToCart={(product) =>
+		cartActions.add({
+			product,
+			variantId: product.variants.find((variant) => variant.available)?.id
+		})}
 />

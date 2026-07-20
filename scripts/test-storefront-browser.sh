@@ -103,6 +103,39 @@ browser wait --text "Search storefront"
 browser_eval "document.querySelector('[role=\"dialog\"] input')?.focus(); document.activeElement?.getAttribute('aria-label') === 'Search products and brands'" >/dev/null
 assert_equals "true" "$(browser_eval "document.activeElement?.getAttribute('aria-label') === 'Search products and brands'")" "mobile search control did not focus search field"
 
+browser open "$BASE_URL/collections"
+browser set viewport 1440 1000
+browser wait --load networkidle
+browser wait --fn "Boolean(document.querySelector('[data-catalog-toolbar]'))"
+
+assert_equals "true" "$(browser_eval "document.querySelector('[data-catalog-filter-rail][data-slot=card] [data-catalog-filter-heading]')?.textContent?.trim() === 'Filters'")" "catalog did not expose dedicated filter card heading"
+assert_equals "true" "$(browser_eval "document.querySelector('[data-catalog-filter-rail] [data-slot=accordion]') !== null")" "catalog filter rail did not use an accordion"
+assert_equals "true" "$(browser_eval "document.querySelectorAll('[data-catalog-filter-rail] [data-slot=accordion-item]').length === 4")" "catalog did not group supported filters"
+assert_equals "true" "$(browser_eval "document.querySelector('[data-catalog-quick-filters]') !== null")" "catalog did not expose horizontal quick filters"
+assert_equals "2" "$(browser_eval "String(document.querySelectorAll('[data-catalog-quick-filters] [data-slot=select-trigger][data-placeholder]').length)")" "unfiltered catalog selects did not render as placeholders"
+assert_equals "true" "$(browser_eval "document.querySelector('[data-catalog-toolbar][data-slot=card] [data-slot=select-trigger]') !== null")" "catalog toolbar did not contain sort control"
+assert_equals "2" "$(browser_eval "String(document.querySelectorAll('[data-catalog-view-toggle]').length)")" "catalog toolbar did not expose view density controls"
+
+browser_eval "document.querySelector('[data-catalog-filter-rail] [data-slot=checkbox]')?.click(); true" >/dev/null
+browser wait --fn "location.pathname === '/collections/travel'"
+browser_eval "document.querySelectorAll('[data-catalog-filter-rail] [data-slot=checkbox]')[1]?.click(); true" >/dev/null
+browser wait --fn "location.pathname === '/collections' && location.search.includes('category=travel&category=footwear')"
+
+browser_eval "document.querySelector('[data-catalog-filter-rail] [data-slot=accordion-trigger]')?.click(); true" >/dev/null
+assert_equals "false" "$(browser_eval "document.querySelector('[data-catalog-filter-rail] [data-slot=accordion-trigger]')?.getAttribute('aria-expanded') === 'true'")" "catalog filter group did not collapse"
+
+browser_eval "window.scrollTo(0, 900); true" >/dev/null
+browser wait 100
+assert_equals "false" "$(browser_eval "getComputedStyle(document.querySelector('[data-catalog-toolbar]')).position === 'fixed'")" "catalog sort toolbar must stay in results flow"
+
+browser open "$BASE_URL/collections"
+browser set viewport 390 844
+browser wait --load networkidle
+assert_equals "true" "$(browser_eval "document.querySelector('[data-catalog-mobile-filter-trigger]') !== null")" "catalog did not expose compact mobile filter trigger"
+assert_equals "2" "$(browser_eval "String(getComputedStyle(document.querySelector('[aria-label=\"Products\"] > div')).gridTemplateColumns.trim().split(/\\s+/).length)")" "catalog mobile grid did not use two columns"
+browser_eval "document.querySelector('[data-catalog-mobile-filter-trigger]')?.click(); true" >/dev/null
+browser wait --fn "Boolean(document.querySelector('[data-slot=sheet-content] [data-slot=accordion]'))"
+
 browser errors
 
 echo "Storefront browser checks passed"

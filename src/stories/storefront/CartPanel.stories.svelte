@@ -2,23 +2,21 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import CartPanel from '$lib/components/storefront/CartPanel.svelte';
 	import { cartActions } from '$lib/stores/cart';
+	import { products } from '$lib/components/storefront/fixtures';
 	import { Button } from '$lib/components/ui/button';
-	const sample = {
-		id: 'canvas-weekender',
-		name: 'Canvas Weekender',
-		price: 129,
-		image:
-			'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=160&q=80'
-	};
+
+	const sample = products[0]!;
 	cartActions.clear();
-	cartActions.add(sample);
+	cartActions.add({ product: sample, variantId: 'natural' });
+
 	const { Story } = defineMeta({
 		title: 'Storefront/Cart panel',
 		component: CartPanel,
 		tags: ['autodocs'],
-		args: { checkoutLabel: 'Checkout' },
+		args: { checkoutLabel: 'Checkout', checkoutHref: '#' },
 		argTypes: {
 			checkoutLabel: { control: 'text' },
+			checkoutHref: { control: 'text' },
 			onCheckout: { action: 'checkout' },
 			onRemove: { action: 'remove item' }
 		},
@@ -26,12 +24,14 @@
 	});
 </script>
 
-<Story name="Populated"><CartPanel /></Story>
+<Story name="Populated"><CartPanel checkoutHref="#" /></Story>
 <Story name="Interactive"
 	><div class="max-w-md p-6">
-		<Button onclick={() => cartActions.add(sample)}>Add demo item</Button><CartPanel />
+		<Button onclick={() => cartActions.add({ product: sample, variantId: 'natural' })}
+			>Add demo item</Button
+		><CartPanel checkoutHref="#" />
 	</div></Story
 >
 <Story name="Mobile" parameters={{ viewport: { defaultViewport: 'mobile' } }}
-	><div class="max-w-md p-6"><CartPanel /></div></Story
+	><div class="max-w-md p-6"><CartPanel checkoutHref="#" /></div></Story
 >
