@@ -1,60 +1,33 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import StorefrontNav from '$lib/components/storefront/StorefrontNav.svelte';
-	import { cartActions } from '$lib/stores/cart';
+	import { formatMoney } from '$lib/components/storefront/domain';
 	import { products as storefrontProducts } from '$lib/components/storefront/fixtures';
-	const categories = [
-		{
-			label: 'Women',
-			links: [
-				{ label: 'New arrivals', href: '#' },
-				{ label: 'Shoes', href: '#' }
-			]
-		},
-		{
-			label: 'Men',
-			links: [
-				{ label: 'Clothing', href: '#' },
-				{ label: 'Accessories', href: '#' }
-			]
-		},
-		{ label: 'Home', links: [{ label: 'Decor', href: '#' }] },
-		{ label: 'Sale', links: [{ label: 'Last chance', href: '#' }] }
-	];
-	const mobileItems = [
-		{ label: 'Home', href: '#' },
-		{ label: 'Shop', href: '#' },
-		{ label: 'Search', href: '#' },
-		{ label: 'Cart', href: '#' },
-		{ label: 'Account', href: '#' }
-	];
-	const helpItems = [
-		{ label: 'Help center', href: '#' },
-		{ label: 'Contact support', href: '#' }
-	];
+	import { homepageFixture } from '$lib/components/storefront/homepage/fixtures';
+	import { cartActions } from '$lib/stores/cart';
+
+	const categories = homepageFixture.navigation.categories;
+	const mobileItems = homepageFixture.navigation.mobileItems;
+	const helpItems = homepageFixture.navigation.helpItems;
 	const brands = [
-		{ id: '1', name: 'Northline', href: '#' },
-		{ id: '2', name: 'Atelier', href: '#' }
+		{ id: 'arunika', name: 'Arunika', href: '#' },
+		{ id: 'arcadia', name: 'Arcadia', href: '#' }
 	];
-	const products = [
-		{
-			id: '1',
-			name: 'Canvas Weekender',
-			price: '$129',
-			image:
-				'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=80&q=80',
-			href: '#'
-		},
-		{
-			id: '2',
-			name: 'Everyday Sneaker',
-			price: '$98',
-			image:
-				'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=80&q=80',
-			href: '#'
-		}
-	];
-	cartActions.add({ product: storefrontProducts[0]!, variantId: 'natural', quantity: 2 });
+	const products = storefrontProducts.slice(0, 2).map((product) => ({
+		id: product.id,
+		name: product.title,
+		price: formatMoney(product.price),
+		image: product.images[0]!,
+		href: '#'
+	}));
+	const cartProduct = storefrontProducts[0]!;
+	cartActions.clear();
+	cartActions.add({
+		product: cartProduct,
+		variantId: cartProduct.variants[0]?.id,
+		quantity: 2
+	});
+
 	const defaultArgs = {
 		logo: { label: 'Svelte Shopframe', href: '#' },
 		categories,
@@ -81,17 +54,17 @@
 	});
 </script>
 
-<Story name="Desktop"
-	><StorefrontNav
+<Story name="Desktop">
+	<StorefrontNav
 		logo={{ label: 'Svelte Shopframe', href: '#' }}
 		{categories}
 		{mobileItems}
 		{helpItems}
 		cartCount={2}
-	/></Story
->
-<Story name="Search results"
-	><StorefrontNav
+	/>
+</Story>
+<Story name="Search results">
+	<StorefrontNav
 		logo={{ label: 'Svelte Shopframe', href: '#' }}
 		{categories}
 		{mobileItems}
@@ -99,15 +72,15 @@
 		{brands}
 		{products}
 		cartCount={2}
-	/></Story
->
-<Story name="Mobile dock"
-	><div class="min-h-80">
+	/>
+</Story>
+<Story name="Mobile dock">
+	<div class="min-h-80">
 		<StorefrontNav
 			logo={{ label: 'Svelte Shopframe', href: '#' }}
 			{mobileItems}
 			{helpItems}
 			cartCount={2}
 		/>
-	</div></Story
->
+	</div>
+</Story>

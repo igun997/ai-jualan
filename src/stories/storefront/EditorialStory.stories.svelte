@@ -1,18 +1,9 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import EditorialStory from '$lib/components/storefront/homepage/EditorialStory.svelte';
+	import { homepageFixture } from '$lib/components/storefront/homepage/fixtures';
 
-	const story = {
-		id: 'craft',
-		overline: 'Considered materials',
-		title: 'The details make the difference.',
-		description: 'Materials, construction, and care, explained before you decide.',
-		image:
-			'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85',
-		imageAlt: 'Sunlit room with considered everyday objects',
-		href: '#',
-		cta: 'Explore everyday essentials'
-	};
+	const story = homepageFixture.editorialStories![0]!;
 	const { Story } = defineMeta({
 		title: 'Storefront/Homepage/Editorial story',
 		component: EditorialStory,

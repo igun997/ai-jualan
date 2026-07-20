@@ -6,7 +6,7 @@ addons.setConfig({
 		base: 'light',
 		brandTitle: 'Svelte Shopframe · Storefront System',
 		brandUrl: 'https://github.com/igun997/ai-jualan',
-		brandImage: '/svelte-shopframe-mark.svg',
+		brandImage: '/brand/svelte-shopframe-logo.png',
 		colorPrimary: '#2d2926',
 		colorSecondary: '#c9873a',
 		appBg: '#f7f4ef',

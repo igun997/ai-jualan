@@ -59,7 +59,7 @@ browser snapshot -i >/dev/null
 
 assert_equals "http://127.0.0.1:$PORT/id" "$(browser get url)" "root URL did not resolve to Indonesian"
 assert_equals "id" "$(browser_eval "document.documentElement.lang")" "Indonesian document language is missing"
-assert_equals "/id/collections/travel" "$(browser_eval "document.querySelector('nav[aria-label=\"Mulai dari yang Anda butuhkan\"] a')?.getAttribute('href')")" "Indonesian category link did not preserve locale"
+assert_equals "/id/collections/processor" "$(browser_eval "document.querySelector('nav[aria-label=\"Pilih komponen berikutnya untuk rakitan Anda\"] a')?.getAttribute('href')")" "Indonesian category link did not preserve locale"
 english_href="$(browser_eval "document.querySelector('header a[aria-label=\"Inggris\"]')?.getAttribute('href')")"
 browser find first 'header a[aria-label="Inggris"]' click
 browser wait --load networkidle
@@ -79,8 +79,8 @@ browser find role button click --name "Previous slide"
 browser wait 300
 assert_equals "$hero_before" "$(browser_eval "document.querySelector('h1')?.textContent")" "hero previous control did not restore slide"
 
-browser_eval "document.querySelector('nav[aria-label=\"Start with what you need\"] a')?.focus(); document.activeElement?.getAttribute('href') === '/collections/travel'" >/dev/null
-assert_equals "true" "$(browser_eval "document.activeElement?.getAttribute('href') === '/collections/travel'")" "category link is not keyboard reachable"
+browser_eval "document.querySelector('nav[aria-label=\"Choose the part your build needs next\"] a')?.focus(); document.activeElement?.getAttribute('href') === '/collections/processor'" >/dev/null
+assert_equals "true" "$(browser_eval "document.activeElement?.getAttribute('href') === '/collections/processor'")" "category link is not keyboard reachable"
 
 browser set viewport 390 844
 browser reload
@@ -89,14 +89,14 @@ browser snapshot -i >/dev/null
 
 browser find role button click --name "Next products"
 browser wait 300
-assert_equals "true" "$(browser_eval "document.querySelector('[aria-label=\"Made for the way you move\"] [class*=\"overflow-x-auto\"]')?.scrollLeft > 0")" "product rail next control did not scroll"
+assert_equals "true" "$(browser_eval "document.querySelector('[aria-label=\"Balanced parts for a dependable build\"] [class*=\"overflow-x-auto\"]')?.scrollLeft > 0")" "product rail next control did not scroll"
 
 browser find first 'input[type="email"]' fill "invalid"
 browser find role button click --name "Join the list"
 browser wait --text "Enter a valid email address."
 browser find first 'input[type="email"]' fill "test@example.com"
 browser find role button click --name "Join the list"
-browser wait --text "You are on the list."
+browser wait --text "You are subscribed. The next practical build note will arrive by email."
 
 browser find role button click --name "Search"
 browser wait --text "Search storefront"
@@ -117,9 +117,9 @@ assert_equals "true" "$(browser_eval "document.querySelector('[data-catalog-tool
 assert_equals "2" "$(browser_eval "String(document.querySelectorAll('[data-catalog-view-toggle]').length)")" "catalog toolbar did not expose view density controls"
 
 browser_eval "document.querySelector('[data-catalog-filter-rail] [data-slot=checkbox]')?.click(); true" >/dev/null
-browser wait --fn "location.pathname === '/collections/travel'"
+browser wait --fn "location.pathname === '/collections/processor'"
 browser_eval "document.querySelectorAll('[data-catalog-filter-rail] [data-slot=checkbox]')[1]?.click(); true" >/dev/null
-browser wait --fn "location.pathname === '/collections' && location.search.includes('category=travel&category=footwear')"
+browser wait --fn "location.pathname === '/collections' && location.search.includes('category=processor&category=motherboard')"
 
 browser_eval "document.querySelector('[data-catalog-filter-rail] [data-slot=accordion-trigger]')?.click(); true" >/dev/null
 assert_equals "false" "$(browser_eval "document.querySelector('[data-catalog-filter-rail] [data-slot=accordion-trigger]')?.getAttribute('aria-expanded') === 'true'")" "catalog filter group did not collapse"

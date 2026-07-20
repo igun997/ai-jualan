@@ -6,8 +6,9 @@
 	import { Button } from '$lib/components/ui/button';
 
 	const sample = products[0]!;
+	const sampleVariantId = sample.variants[0]?.id;
 	cartActions.clear();
-	cartActions.add({ product: sample, variantId: 'natural' });
+	cartActions.add({ product: sample, variantId: sampleVariantId });
 
 	const { Story } = defineMeta({
 		title: 'Storefront/Cart panel',
@@ -27,7 +28,7 @@
 <Story name="Populated"><CartPanel checkoutHref="#" /></Story>
 <Story name="Interactive"
 	><div class="max-w-md p-6">
-		<Button onclick={() => cartActions.add({ product: sample, variantId: 'natural' })}
+		<Button onclick={() => cartActions.add({ product: sample, variantId: sampleVariantId })}
 			>Add demo item</Button
 		><CartPanel checkoutHref="#" />
 	</div></Story
