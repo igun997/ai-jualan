@@ -18,23 +18,27 @@ test('clamps price input to catalog bounds without inverting range', () => {
 
 test('filters products using every selected category', () => {
 	const filtered = filterProducts(products, {
-		categoryIds: ['travel'],
+		categoryIds: ['processor'],
 		minPrice: 0,
 		maxPrice: Infinity,
 		minRating: 0,
 		variantId: undefined
 	});
 
-	expect(filtered.map((product) => product.id)).toEqual(['canvas-weekender']);
+	expect(filtered.map((product) => product.id)).toEqual([
+		'arunika-p5-1440',
+		'arunika-p7-1470',
+		'cakra-r5-760'
+	]);
 });
 
 test('filters products by category and rating', () => {
 	const filtered = filterProducts(products, {
-		categoryIds: ['travel'],
+		categoryIds: ['processor'],
 		minPrice: 0,
 		maxPrice: Infinity,
-		minRating: 4.7,
+		minRating: 4.9,
 		variantId: undefined
 	});
-	expect(filtered.map((product) => product.id)).toEqual(['canvas-weekender']);
+	expect(filtered.map((product) => product.id)).toEqual(['arunika-p7-1470']);
 });

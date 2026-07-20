@@ -1,9 +1,11 @@
 <script lang="ts">
 	import './layout.css';
-	import favicon from '$lib/assets/favicon.svg';
 
 	let { children } = $props();
 </script>
 
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
+<svelte:head>
+	<link rel="icon" type="image/png" href="/brand/svelte-shopframe-favicon-32.png" />
+	<link rel="apple-touch-icon" href="/brand/svelte-shopframe-favicon-192.png" />
+</svelte:head>
 {@render children()}

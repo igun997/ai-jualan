@@ -26,14 +26,11 @@
 <script lang="ts">
 	let filters = $state({ ...initialFilters });
 	const categories = [
-		{ id: 'travel', label: 'Travel' },
-		{ id: 'footwear', label: 'Footwear' }
-	];
+		...new Map(products.map((product) => [product.categoryId, product.categoryLabel]))
+	].map(([id, label]) => ({ id, label }));
 	const variants = [
-		{ id: 'natural', label: 'Natural' },
-		{ id: '39', label: '39' },
-		{ id: '40', label: '40' }
-	];
+		...new Map(products.flatMap((product) => product.variants.map(({ id, label }) => [id, label])))
+	].map(([id, label]) => ({ id, label }));
 </script>
 
 <Story name="Interactive"

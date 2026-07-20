@@ -2,13 +2,17 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import CategoryCarousel from '$lib/components/storefront/product/CategoryCarousel.svelte';
 	import { products } from '$lib/components/storefront/fixtures';
+
+	const processorProducts = products.filter((product) => product.categoryId === 'processor');
+	const title = 'Processors for your next build';
+
 	const { Story } = defineMeta({
 		title: 'Storefront/Category carousel',
 		component: CategoryCarousel,
 		tags: ['autodocs'],
 		args: {
-			title: 'Travel essentials',
-			products: [...products, ...products],
+			title,
+			products: processorProducts,
 			onAddToCart: () => {},
 			onSelect: () => {}
 		},
@@ -21,16 +25,12 @@
 	});
 </script>
 
-<Story name="Populated"
-	><div class="p-6">
-		<CategoryCarousel title="Travel essentials" products={[...products, ...products]} />
-	</div></Story
->
-<Story name="Empty"
-	><div class="p-6"><CategoryCarousel title="Travel essentials" products={[]} /></div></Story
->
-<Story name="Mobile" parameters={{ viewport: { defaultViewport: 'mobile' } }}
-	><div class="p-4">
-		<CategoryCarousel title="Travel essentials" products={[...products, ...products]} />
-	</div></Story
->
+<Story name="Populated">
+	<div class="p-6"><CategoryCarousel {title} products={processorProducts} /></div>
+</Story>
+<Story name="Empty">
+	<div class="p-6"><CategoryCarousel {title} products={[]} /></div>
+</Story>
+<Story name="Mobile" parameters={{ viewport: { defaultViewport: 'mobile' } }}>
+	<div class="p-4"><CategoryCarousel {title} products={processorProducts} /></div>
+</Story>

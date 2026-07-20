@@ -6,17 +6,25 @@
 	import type { CatalogResult } from '$lib/server/storefront/catalog-repository';
 
 	const catalog: CatalogResult = {
-		products,
+		products: products.slice(0, 12),
 		categories: [
-			{ id: 'travel', label: 'Travel' },
-			{ id: 'footwear', label: 'Footwear' }
+			{ id: 'processor', label: 'Processor' },
+			{ id: 'motherboard', label: 'Motherboard' },
+			{ id: 'graphics-card', label: 'Graphics Card' },
+			{ id: 'memory', label: 'Memory' },
+			{ id: 'storage', label: 'Storage' },
+			{ id: 'power-supply', label: 'Power Supply' },
+			{ id: 'pc-case', label: 'PC Case' },
+			{ id: 'notebook', label: 'Notebook' }
 		],
 		variants: [
-			{ id: 'natural', label: 'Natural' },
-			{ id: '39', label: '39' }
+			{ id: 'box', label: 'Box' },
+			{ id: 'tray', label: 'Tray' },
+			{ id: 'black', label: 'Black' },
+			{ id: 'white', label: 'White' }
 		],
-		maxPrice: 9990000,
-		pagination: { page: 1, pageCount: 1, pageSize: 12, total: products.length }
+		maxPrice: 18499000,
+		pagination: { page: 1, pageCount: 2, pageSize: 12, total: products.length }
 	};
 	const { Story } = defineMeta({
 		title: 'Storefront/Catalog page',

@@ -4,11 +4,11 @@
 	const reviews = [
 		{
 			id: 'review-1',
-			productId: 'canvas-weekender',
+			productId: 'arunika-p5-1440',
 			author: 'Maya Putri',
 			avatar: 'https://i.pravatar.cc/80?img=47',
 			rating: 5,
-			comment: 'Beautifully made and roomy enough for a long weekend.',
+			comment: 'Stable performance and clear specifications made this build easy to plan.',
 			createdAt: '2 days ago'
 		}
 	];

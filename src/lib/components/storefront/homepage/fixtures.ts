@@ -1,36 +1,91 @@
+import { createProducts, productImages } from '$lib/components/storefront/fixtures';
 import { m } from '$lib/paraglide/messages';
 import type { StorefrontLocale } from '$lib/server/i18n/default-locale';
-import { createProducts, productImages } from '$lib/components/storefront/fixtures';
-import type { HomepageData } from './types';
+import type { HomepageCategory, HomepageData } from './types';
+
+interface CategoryFixture {
+	id: string;
+	label: string;
+	image: string;
+	imageAlt: string;
+}
+
+function createCategories(locale: StorefrontLocale): CategoryFixture[] {
+	return [
+		{
+			id: 'processor',
+			label: m.product_category_processor({}, { locale }),
+			image: productImages.processor[0],
+			imageAlt: m.homepage_category_processor_alt({}, { locale })
+		},
+		{
+			id: 'motherboard',
+			label: m.product_category_motherboard({}, { locale }),
+			image: productImages.motherboard[0],
+			imageAlt: m.homepage_category_motherboard_alt({}, { locale })
+		},
+		{
+			id: 'graphics-card',
+			label: m.product_category_graphics_card({}, { locale }),
+			image: productImages.graphicsCard[0],
+			imageAlt: m.homepage_category_graphics_card_alt({}, { locale })
+		},
+		{
+			id: 'memory',
+			label: m.product_category_memory({}, { locale }),
+			image: productImages.memory[0],
+			imageAlt: m.homepage_category_memory_alt({}, { locale })
+		},
+		{
+			id: 'storage',
+			label: m.product_category_storage({}, { locale }),
+			image: productImages.storage[0],
+			imageAlt: m.homepage_category_storage_alt({}, { locale })
+		},
+		{
+			id: 'power-supply',
+			label: m.product_category_power_supply({}, { locale }),
+			image: productImages.powerSupply[0],
+			imageAlt: m.homepage_category_power_supply_alt({}, { locale })
+		},
+		{
+			id: 'pc-case',
+			label: m.product_category_pc_case({}, { locale }),
+			image: productImages.pcCase[0],
+			imageAlt: m.homepage_category_pc_case_alt({}, { locale })
+		},
+		{
+			id: 'notebook',
+			label: m.product_category_notebook({}, { locale }),
+			image: productImages.notebook[0],
+			imageAlt: m.homepage_category_notebook_alt({}, { locale })
+		}
+	];
+}
 
 export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 	const products = createProducts(locale);
+	const categoryFixtures = createCategories(locale);
+	const categories: HomepageCategory[] = categoryFixtures.map((category) => ({
+		label: category.label,
+		href: `/collections/${category.id}`,
+		image: category.image,
+		imageAlt: category.imageAlt
+	}));
 
 	return {
 		meta: {
 			title: m.homepage_meta_title({}, { locale }),
 			description: m.homepage_meta_description({}, { locale }),
 			canonicalPath: '/',
-			openGraphImage:
-				'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1600&q=85'
+			openGraphImage: productImages.pcCase[0]
 		},
 		navigation: {
 			logo: { label: 'Svelte Shopframe', href: '/' },
-			categories: [
-				{
-					label: m.homepage_nav_travel({}, { locale }),
-					links: [{ label: m.homepage_nav_weekenders({}, { locale }), href: '/collections/travel' }]
-				},
-				{
-					label: m.homepage_nav_footwear({}, { locale }),
-					links: [
-						{
-							label: m.homepage_nav_everyday_sneakers({}, { locale }),
-							href: '/collections/footwear'
-						}
-					]
-				}
-			],
+			categories: categoryFixtures.map((category) => ({
+				label: category.label,
+				links: [{ label: category.label, href: `/collections/${category.id}` }]
+			})),
 			mobileItems: [
 				{ label: m.nav_home({}, { locale }), href: '/' },
 				{ label: m.nav_shop({}, { locale }), href: '/collections' },
@@ -50,23 +105,21 @@ export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 		},
 		heroSlides: [
 			{
-				id: 'weekend-ready',
+				id: 'build-with-confidence',
 				overline: m.homepage_hero_one_overline({}, { locale }),
 				title: m.homepage_hero_one_title({}, { locale }),
 				description: m.homepage_hero_one_description({}, { locale }),
-				image:
-					'https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=1600&q=85',
-				href: '/collections/travel',
+				image: productImages.motherboard[0],
+				href: '/collections/processor',
 				cta: m.homepage_hero_one_cta({}, { locale })
 			},
 			{
-				id: 'everyday-rhythm',
+				id: 'ready-for-work-and-play',
 				overline: m.homepage_hero_two_overline({}, { locale }),
 				title: m.homepage_hero_two_title({}, { locale }),
 				description: m.homepage_hero_two_description({}, { locale }),
-				image:
-					'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1600&q=85',
-				href: '/collections/everyday',
+				image: productImages.notebook[0],
+				href: '/collections/notebook',
 				cta: m.homepage_hero_two_cta({}, { locale })
 			}
 		],
@@ -75,38 +128,30 @@ export function createHomepageFixture(locale: StorefrontLocale): HomepageData {
 			href: '/help/delivery-and-returns'
 		},
 		categoryTitle: m.homepage_category_title({}, { locale }),
-		categories: [
+		categories,
+		productRails: [
 			{
-				label: m.homepage_nav_travel({}, { locale }),
-				href: '/collections/travel',
-				image: productImages.canvasWeekender[0],
-				imageAlt: m.homepage_category_travel_alt({}, { locale })
+				id: 'featured',
+				title: m.homepage_featured_title({}, { locale }),
+				products: products.slice(0, 12)
 			},
 			{
-				label: m.homepage_nav_footwear({}, { locale }),
-				href: '/collections/footwear',
-				image: productImages.everydaySneaker[0],
-				imageAlt: m.homepage_category_footwear_alt({}, { locale })
-			}
-		],
-		productRails: [
-			{ id: 'featured', title: m.homepage_featured_title({}, { locale }), products },
-			{
-				id: 'recently-viewed',
+				id: 'best-selling',
 				title: m.homepage_recent_title({}, { locale }),
-				products: [...products].reverse()
+				products: [...products]
+					.sort((left, right) => right.salesCount - left.salesCount)
+					.slice(0, 12)
 			}
 		],
 		editorialStories: [
 			{
-				id: 'craft',
+				id: 'compatibility-first',
 				overline: m.homepage_editorial_overline({}, { locale }),
 				title: m.homepage_editorial_title({}, { locale }),
 				description: m.homepage_editorial_description({}, { locale }),
-				image:
-					'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85',
+				image: productImages.pcCase[0],
 				imageAlt: m.homepage_editorial_alt({}, { locale }),
-				href: '/collections/everyday',
+				href: '/collections/processor',
 				cta: m.homepage_editorial_cta({}, { locale }),
 				reversed: true
 			}

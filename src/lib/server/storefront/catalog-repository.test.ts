@@ -3,7 +3,7 @@ import { getCatalog } from './catalog-repository';
 
 test('returns localized filtered catalog data with pagination metadata', async () => {
 	const catalog = await getCatalog('id', {
-		categoryIds: ['travel'],
+		categoryIds: ['processor'],
 		minPrice: 0,
 		maxPrice: Infinity,
 		minRating: 0,
@@ -12,15 +12,15 @@ test('returns localized filtered catalog data with pagination metadata', async (
 		page: 1
 	});
 
-	expect(catalog.products.map((product) => product.id)).toEqual(['canvas-weekender']);
-	expect(catalog.products[0]?.title).toBe('Tas Akhir Pekan Kanvas');
-	expect(catalog.pagination).toEqual({ page: 1, pageCount: 1, pageSize: 12, total: 1 });
-	expect(catalog.categories).toContainEqual({ id: 'travel', label: 'Perjalanan' });
+	expect(catalog.products).toHaveLength(3);
+	expect(catalog.products.every((product) => product.categoryId === 'processor')).toBe(true);
+	expect(catalog.pagination).toEqual({ page: 1, pageCount: 1, pageSize: 12, total: 3 });
+	expect(catalog.categories).toContainEqual({ id: 'processor', label: 'Prosesor' });
 });
 
 test('returns empty result for a valid unmatched filter', async () => {
 	const catalog = await getCatalog('en', {
-		categoryIds: ['travel'],
+		categoryIds: ['processor'],
 		minPrice: 0,
 		maxPrice: Infinity,
 		minRating: 5,

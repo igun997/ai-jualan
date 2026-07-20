@@ -3,18 +3,31 @@
 import { expect, test } from 'bun:test';
 import { getHomepage } from './homepage-repository';
 
-test('returns homepage data required for server-rendered discovery', async () => {
+test('returns computer-store homepage data required for server-rendered discovery', async () => {
 	const homepage = await getHomepage('en');
 
 	expect(homepage.meta.title).toContain('Svelte Shopframe');
-	expect(homepage.meta.description.length).toBeGreaterThan(0);
+	expect(homepage.meta.description).toContain('computer');
 	expect(homepage.meta.canonicalPath).toBe('/');
-	expect(homepage.heroSlides.length).toBeGreaterThan(0);
-	expect(homepage.categories.every((category) => category.href.startsWith('/'))).toBe(true);
-	expect(homepage.categoryTitle.length).toBeGreaterThan(0);
-	expect(homepage.productRails.some((rail) => rail.products.length > 0)).toBe(true);
-	expect(homepage.productRails[0]?.products[0]?.images[0]).toBeTruthy();
+	expect(homepage.meta.openGraphImage).toStartWith('https://picsum.photos/seed/');
+	expect(homepage.heroSlides).toHaveLength(2);
+	expect(
+		homepage.heroSlides.every((slide) => slide.image.startsWith('https://picsum.photos/seed/'))
+	).toBe(true);
+	expect(homepage.navigation.categories).toHaveLength(8);
+	expect(homepage.categories).toHaveLength(8);
+	expect(homepage.categories.every((category) => category.href.startsWith('/collections/'))).toBe(
+		true
+	);
+	expect(
+		homepage.categories.every((category) =>
+			category.image.startsWith('https://picsum.photos/seed/')
+		)
+	).toBe(true);
+	expect(homepage.productRails).toHaveLength(2);
+	expect(homepage.productRails.every((rail) => rail.products.length > 0)).toBe(true);
 	expect(homepage.productRails[0]?.products[0]?.price.amount).toBeGreaterThan(0);
+	expect(homepage.editorialStories?.[0]?.image).toStartWith('https://picsum.photos/seed/');
 	expect(homepage.newsletter?.invalidEmailMessage.length).toBeGreaterThan(0);
 });
 
