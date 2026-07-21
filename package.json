@@ -75,6 +75,8 @@
 	"dependencies": {
 		"@tanstack/store": "^0.11.0",
 		"@tanstack/svelte-store": "^0.12.0",
-		"lucide-svelte": "^1.0.1"
+		"lucide-svelte": "^1.0.1",
+		"motion": "^12.42.2",
+		"svelte-page-builder": "^0.0.1"
 	}
 }
